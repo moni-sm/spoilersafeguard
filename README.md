@@ -1,0 +1,1 @@
+# spoiler-safe-copilot

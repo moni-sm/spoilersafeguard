@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpoilerSafe Co-Pilot — Chronicles of Aethelgard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">SS</div>
+      <div>
+        <h1>SpoilerSafe Co-Pilot</h1>
+        <p class="subtitle">Chronicles of Aethelgard · Illustrated RPG &amp; Chapter-Gated AI Companion</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="spoiler-seal-badge" class="badge badge-emerald">
+        Spoiler Seal Active: Max Chapter 1
+      </span>
+      <span id="storage-status-pill" class="badge badge-amber" title="Storage backend status">
+        Checking storage...
+      </span>
+      <button id="reset-game-btn" class="btn btn-outline" type="button">
+        Reset Adventure
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace-grid">
+    <!-- LEFT PANEL: Playable 3-Chapter Illustrated RPG -->
+    <section class="panel game-panel" aria-label="Playable Adventure">
+      <div class="panel-header">
+        <h2>Chronicles of Aethelgard</h2>
+        <span class="patch-pill">Patch v2.4</span>
+      </div>
+
+      <!-- Chapter Progress Stepper -->
+      <div class="stepper" id="chapter-stepper">
+        <div class="step active" data-chapter="1">
+          <span class="step-num">1</span>
+          <span class="step-label">Whispering Gate</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" data-chapter="2">
+          <span class="step-num">2</span>
+          <span class="step-label">Sunken Citadel</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" data-chapter="3">
+          <span class="step-num">3</span>
+          <span class="step-label">Obsidian Throne</span>
+        </div>
+      </div>
+
+      <!-- Player RPG HUD -->
+      <div class="player-hud">
+        <div class="hud-bars">
+          <div class="stat-bar-wrap">
+            <div class="stat-label">
+              <span>Hero HP</span>
+              <span id="player-hp-text">120 / 120</span>
+            </div>
+            <div class="bar-track">
+              <div id="player-hp-bar" class="bar-fill bar-hp" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="stat-bar-wrap">
+            <div class="stat-label">
+              <span>Stamina</span>
+              <span id="player-stm-text">100 / 100</span>
+            </div>
+            <div class="bar-track">
+              <div id="player-stm-bar" class="bar-fill bar-stm" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hud-gear">
+          <label for="equipped-weapon-select">Equipped Weapon</label>
+          <select id="equipped-weapon-select"></select>
+        </div>
+        <div class="hud-potions">
+          <span class="potion-badge" id="potion-count-badge">Potions: 2</span>
+        </div>
+      </div>
+
+      <!-- Scene Artwork Banner -->
+      <div class="scene-art-wrap">
+        <img
+          id="scene-artwork"
+          src="/static/assets/ch1_whispering_gate.jpg"
+          alt="Chapter Scene Illustration"
+          class="scene-artwork"
+        />
+        <div class="scene-art-overlay">
+          <span id="scene-chapter-tag" class="tag tag-navy">Chapter 1</span>
+          <span id="scene-type-tag" class="tag tag-amber">Story</span>
+        </div>
+      </div>
+
+      <!-- Active Story / Boss Combat Card -->
+      <article class="scene-card" id="scene-card">
+        <h3 id="scene-title">Loading scene...</h3>
+        <p id="scene-body" class="scene-body"></p>
+
+        <!-- Boss Encounter Panel (hidden during story scenes) -->
+        <div id="boss-combat-panel" class="boss-panel hidden">
+          <div class="boss-header">
+            <div>
+              <strong id="boss-name" class="boss-name">Boss Name</strong>
+              <span id="boss-status-tag" class="tag tag-amber">Normal</span>
+            </div>
+            <span id="boss-hp-text" class="boss-hp-text">150 / 150 HP</span>
+          </div>
+          <div class="bar-track boss-track">
+            <div id="boss-hp-bar" class="bar-fill bar-boss" style="width: 100%"></div>
+          </div>
+          <div id="boss-intent-box" class="boss-intent">
+            Intent: Preparing attack...
+          </div>
+          <div class="combat-actions">
+            <button id="act-attack-btn" class="btn btn-primary" type="button">Weapon Strike</button>
+            <button id="act-skill-btn" class="btn btn-navy" type="button">Special Skill</button>
+            <button id="act-dodge-btn" class="btn btn-outline" type="button">Dodge / Parry (-25 STM)</button>
+            <button id="act-potion-btn" class="btn btn-emerald" type="button">Drink Potion (+45 HP)</button>
+          </div>
+          <div id="combat-log" class="combat-log"></div>
+        </div>
+
+        <div id="scene-feedback" class="scene-feedback hidden"></div>
+        <div id="scene-choices" class="choices-list"></div>
+      </article>
+
+      <!-- Expedition Log -->
+      <div class="log-box">
+        <h4>Expedition Log</h4>
+        <ul id="choices-log" class="log-list">
+          <li class="log-empty">Your journey begins at the Whispering Gate.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: SpoilerSafe Co-Pilot -->
+    <section class="panel copilot-panel" aria-label="SpoilerSafe Co-Pilot">
+      <div class="panel-header">
+        <h2>SpoilerSafe Co-Pilot</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="chat" role="tab" aria-selected="true">
+            Co-Pilot Chat
+          </button>
+          <button class="tab-btn" data-tab="compare" role="tab" aria-selected="false">
+            Loadout Comparator
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: CHAT -->
+      <div id="tab-chat" class="tab-content active">
+        <div class="presets-bar">
+          <span class="presets-label">Test Spoiler Guardrail:</span>
+          <div class="preset-buttons">
+            <button class="preset-btn" data-question="Is Commander Vance trustworthy?">
+              Is Commander Vance trustworthy?
+            </button>
+            <button class="preset-btn" data-question="How do I beat the final boss?">
+              How do I beat the final boss?
+            </button>
+            <button class="preset-btn" data-question="Best build for Ironbark Golem?">
+              Best build for Ironbark Golem?
+            </button>
+            <button class="preset-btn" data-question="What changed in Patch v2.4?">
+              What changed in Patch v2.4?
+            </button>
+          </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+          <div class="msg msg-assistant">
+            <div class="msg-header">
+              <strong>Arcane Chronicle</strong>
+              <span class="badge-emerald-sm">Ch. 1 Seal</span>
+            </div>
+            <p>
+              Ask me about unlocked lore, boss tactics, Patch v2.4 balance changes, or equipment.
+              Any secrets beyond your current Chapter Seal are strictly sealed!
+            </p>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Ask about lore, bosses, or Patch v2.4..."
+            autocomplete="off"
+            required
+          />
+          <button id="chat-submit-btn" class="btn btn-primary" type="submit">
+            Ask Co-Pilot
+          </button>
+        </form>
+      </div>
+
+      <!-- TAB 2: LOADOUT COMPARATOR -->
+      <div id="tab-compare" class="tab-content">
+        <div class="compare-controls">
+          <div class="select-group">
+            <label for="item-a-select">Loadout A (Unlocked)</label>
+            <select id="item-a-select"></select>
+          </div>
+          <div class="select-group">
+            <label for="item-b-select">Loadout B (Unlocked)</label>
+            <select id="item-b-select"></select>
+          </div>
+          <button id="compare-btn" class="btn btn-primary" type="button">
+            Compare Loadouts
+          </button>
+        </div>
+
+        <div id="compare-result" class="compare-result">
+          <p class="compare-placeholder">
+            Select two unlocked items above and click <strong>Compare Loadouts</strong> to generate
+            a chapter-safe comparison grounded in Patch v2.4 and unlocked boss guides.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

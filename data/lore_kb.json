@@ -1,0 +1,162 @@
+[
+  {
+    "source_id": "ch1-lore-gate",
+    "source_title": "Chronicle of the Whispering Gate",
+    "chapter": 1,
+    "category": "Lore",
+    "tags": ["whispering gate", "aethelgard", "vance", "vanguard"],
+    "content": "The Whispering Gate marks the northern frontier of Aethelgard, where ancient runes hum beneath moss-covered stone. After tremors cracked the outer seal, Commander Vance of the Silver Vanguard rallied initiates to secure the perimeter and investigate the awakened constructs."
+  },
+  {
+    "source_id": "ch1-npc-vance",
+    "source_title": "Vanguard Dossier: Commander Vance",
+    "chapter": 1,
+    "category": "Lore",
+    "tags": ["commander vance", "mentor", "vanguard", "trust"],
+    "content": "Commander Vance is the decorated captain of the Silver Vanguard and mentor to new Gatewardens. Known for disciplined swordsmanship and steady resolve, Vance supplies recruits with Vanguard rations, tactical briefings, and field repairs at the Whispering Gate camp."
+  },
+  {
+    "source_id": "ch1-boss-ironbark",
+    "source_title": "Field Guide: Ironbark Golem",
+    "chapter": 1,
+    "category": "Boss Guide",
+    "tags": ["ironbark golem", "boss", "fire", "blunt", "armored bark"],
+    "content": "Ironbark Golem guards the inner archway of the Whispering Gate. It is weak to Fire and Blunt damage, which scorch and fracture its living timber plating. At 50% HP, the Golem enters its Armored Bark phase, gaining +40% physical resistance while winding up a telegraphed Overhead Slam—dodge sideways when its shoulders glow amber, then punish with Fire attacks."
+  },
+  {
+    "source_id": "ch1-patch-v24",
+    "source_title": "Patch v2.4 Balance Notes (Ch. 1)",
+    "chapter": 1,
+    "category": "Patch Notes",
+    "tags": ["patch v2.4", "emberblade", "heavy iron shield", "balance"],
+    "content": "Patch v2.4 Early-Game Tuning: Emberblade burn tick damage increased by +15%, making it the premier Chapter 1 answer to Ironbark Golem's Armored Bark phase. Heavy Iron Shield stamina regeneration was nerfed by -20% while blocking; agile dodges or lighter bucklers are recommended against heavy slams."
+  },
+  {
+    "source_id": "ch1-gear-emberblade",
+    "source_title": "Armory Spec: Emberblade",
+    "chapter": 1,
+    "category": "Equipment",
+    "tags": ["emberblade", "sword", "fire", "weapon", "loadout"],
+    "content": "Emberblade (Chapter 1 One-Handed Sword): 42 Base Slash + 18 Fire Damage, 1.35 Attack Speed, Burn Tick 14/sec (buffed +15% in Patch v2.4). Synergizes with Pyromancy Spark to melt Ironbark Golem's Armored Bark phase."
+  },
+  {
+    "source_id": "ch1-gear-oakheart",
+    "source_title": "Armory Spec: Oakheart Buckler",
+    "chapter": 1,
+    "category": "Equipment",
+    "tags": ["oakheart buckler", "shield", "parry", "stamina"],
+    "content": "Oakheart Buckler (Chapter 1 Light Shield): 28 Physical Guard, +12% Dodge Stamina Recovery, Parry Window +80ms. Unlike the nerfed Heavy Iron Shield in Patch v2.4, Oakheart Buckler preserves mobility for dodging telegraphed boss slams."
+  },
+  {
+    "source_id": "ch1-gear-longbow",
+    "source_title": "Armory Spec: Scout's Longbow",
+    "chapter": 1,
+    "category": "Equipment",
+    "tags": ["scout's longbow", "bow", "ranged", "pierce"],
+    "content": "Scout's Longbow (Chapter 1 Ranged Bow): 38 Base Pierce Damage, 28m Effective Range, +25% Weak-Spot Crit Bonus. Strong for kiting lesser gate sentinels, though piercing arrows deal reduced damage against Ironbark Golem's Armored Bark unless paired with Fire oil."
+  },
+  {
+    "source_id": "ch1-gear-pyrospark",
+    "source_title": "Arcane Spec: Pyromancy Spark",
+    "chapter": 1,
+    "category": "Equipment",
+    "tags": ["pyromancy spark", "spell", "fire", "magic"],
+    "content": "Pyromancy Spark (Chapter 1 Off-Hand Tome): 34 Fire Burst Damage, Low Mana Cost (12 MP), applies Scorch (-15% Fire Resistance on target for 6s). Pairs directly with Emberblade to maximize Fire DPS on Ironbark Golem."
+  },
+  {
+    "source_id": "ch2-lore-citadel",
+    "source_title": "Annals of the Sunken Citadel",
+    "chapter": 2,
+    "category": "Lore",
+    "tags": ["sunken citadel", "drowned ruins", "abyssal mist", "sunstone relic"],
+    "content": "Beneath the flooded basin beyond the Whispering Gate lies the Sunken Citadel, an ancient observatory swallowed by dark tides. Dense Abyssal Mist shrouds its lower vaults, draining stamina and concealing submerged threats until dispelled by the Sunstone Relic."
+  },
+  {
+    "source_id": "ch2-relic-sunstone",
+    "source_title": "Relic Ledger: The Sunstone Relic",
+    "chapter": 2,
+    "category": "Lore",
+    "tags": ["sunstone relic", "relic", "abyssal mist", "leviathan"],
+    "content": "The Sunstone Relic is a radiant prism forged by Aethelgard's first sun-priests. Raising the Relic dispels Abyssal Mist in the Sunken Citadel and temporarily fractures the hardened scales of the Abyssal Leviathan, making it mandatory to pierce the beast's shell."
+  },
+  {
+    "source_id": "ch2-boss-leviathan",
+    "source_title": "Field Guide: Abyssal Leviathan",
+    "chapter": 2,
+    "category": "Boss Guide",
+    "tags": ["abyssal leviathan", "boss", "lightning", "tidal surge", "sunstone"],
+    "content": "The Abyssal Leviathan rules the flooded sanctum of the Sunken Citadel. It is weak to Lightning and Sunstone-infused attacks. During its Tidal Surge mechanic, water levels rise and the Leviathan charges a sweeping wave—activate the Sunstone Relic to shatter its scale barrier, then unleash Lightning strikes while taking cover behind broken pillars."
+  },
+  {
+    "source_id": "ch2-patch-v24",
+    "source_title": "Patch v2.4 Balance Notes (Ch. 2)",
+    "chapter": 2,
+    "category": "Patch Notes",
+    "tags": ["patch v2.4", "stormcaller spear", "tidewarden plate"],
+    "content": "Patch v2.4 Mid-Game Tuning: Stormcaller Spear's chain-lightning arc now deals +20% bonus damage in flooded arenas such as the Sunken Citadel. Tidewarden Plate received +10% Frost/Water resistance to help players survive Tidal Surge chip damage."
+  },
+  {
+    "source_id": "ch2-gear-sunstone-amulet",
+    "source_title": "Armory Spec: Sunstone Amulet",
+    "chapter": 2,
+    "category": "Equipment",
+    "tags": ["sunstone amulet", "accessory", "radiant", "mist"],
+    "content": "Sunstone Amulet (Chapter 2 Accessory): Infuses melee and ranged attacks with +22 Radiant Damage, grants immunity to Abyssal Mist stamina drain, and reduces Sunstone Relic cooldown by 25%. Essential utility for the Abyssal Leviathan encounter."
+  },
+  {
+    "source_id": "ch2-gear-stormcaller",
+    "source_title": "Armory Spec: Stormcaller Spear",
+    "chapter": 2,
+    "category": "Equipment",
+    "tags": ["stormcaller spear", "spear", "lightning", "weapon"],
+    "content": "Stormcaller Spear (Chapter 2 Polearm): 58 Base Thrust + 30 Lightning Damage, 1.25 Attack Speed, Conductive Arc (+20% damage in flooded arenas per Patch v2.4). The highest-DPS weapon against the Abyssal Leviathan once its scales are cracked."
+  },
+  {
+    "source_id": "ch2-gear-tidewarden",
+    "source_title": "Armory Spec: Tidewarden Plate",
+    "chapter": 2,
+    "category": "Equipment",
+    "tags": ["tidewarden plate", "armor", "water resistance", "defense"],
+    "content": "Tidewarden Plate (Chapter 2 Medium-Heavy Armor): 64 Physical Defense, +35% Water/Abyssal Resistance (buffed +10% in Patch v2.4), Steady Footing (prevents knockback during Tidal Surge). Pairs well with Stormcaller Spear for sustained citadel combat."
+  },
+  {
+    "source_id": "ch3-lore-betrayal",
+    "source_title": "The Obsidian Ledger: Vance's Betrayal",
+    "chapter": 3,
+    "category": "Lore",
+    "tags": ["commander vance", "betrayal", "plot twist", "obsidian throne", "whispering gate"],
+    "content": "Sealed in the deepest vault lies the truth: Commander Vance himself orchestrated the Whispering Gate breach. He used the player to clear the Ironbark Golem and retrieve the Sunstone Relic, manipulating every step of the expedition to unseal the Obsidian Throne and claim its ash-forged power."
+  },
+  {
+    "source_id": "ch3-boss-vance",
+    "source_title": "Field Guide: Vance, Herald of Ash",
+    "chapter": 3,
+    "category": "Boss Guide",
+    "tags": ["vance herald of ash", "final boss", "two-phase", "obsidian corruption"],
+    "content": "Vance, Herald of Ash is the final boss atop the Obsidian Throne. Phase 1 tests mastery of Vanguard swordsmanship—parry his three-hit silver combo and counter during his recovery. At 50% HP, Phase 2 begins: Vance channels Obsidian Corruption, summoning ash pillars and sweeping shadow arcs. Use Radiant/Sunstone bursts to cleanse corruption pools and strike between his blink-slashes."
+  },
+  {
+    "source_id": "ch3-gear-crownblade",
+    "source_title": "Armory Spec: Aethelgard Crownblade",
+    "chapter": 3,
+    "category": "Equipment",
+    "tags": ["aethelgard crownblade", "greatsword", "radiant", "endgame"],
+    "content": "Aethelgard Crownblade (Chapter 3 Endgame Greatsword): 88 Base Slash + 35 Radiant Damage, 1.15 Attack Speed, Sovereign Cleave (breaks Vance's Phase 2 corruption shield in two charged strikes)."
+  },
+  {
+    "source_id": "ch3-gear-obsidian-aegis",
+    "source_title": "Armory Spec: Obsidian Aegis",
+    "chapter": 3,
+    "category": "Equipment",
+    "tags": ["obsidian aegis", "shield", "corruption resistance", "endgame"],
+    "content": "Obsidian Aegis (Chapter 3 Endgame Greatshield): 82 Physical Guard, 75% Shadow/Ash Mitigation, Counter-Pulse (reflects 25% of parried Vanguard combos back as stagger damage). Ideal for surviving Vance's Phase 1 and Phase 2 combos."
+  },
+  {
+    "source_id": "ch3-gear-oathbreaker",
+    "source_title": "Armory Spec: Oathbreaker's Mantle",
+    "chapter": 3,
+    "category": "Equipment",
+    "tags": ["oathbreaker's mantle", "cloak", "armor", "crit", "endgame"],
+    "content": "Oathbreaker's Mantle (Chapter 3 Endgame Cloak/Armor): 56 Defense, +22% Critical Chance after perfect dodge, Ash-Step (+18% movement speed and brief invulnerability frames). Favored by aggressive players countering Vance, Herald of Ash."
+  }
+]

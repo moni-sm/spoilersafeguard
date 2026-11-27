@@ -23,7 +23,7 @@ const BOSS_CONFIGS = {
     maxHp: 140,
     weakness: "fire",
     resists: "pierce",
-    nextScene: "ch1_victory",
+    nextScene: "ch1_twist",
     completedChapter: 1,
     targetChapter: 2,
     skillLabel: "Pyromancy Spark (Fire)",
@@ -38,7 +38,7 @@ const BOSS_CONFIGS = {
     weakness: "lightning",
     resists: "slash",
     requiresRelic: true,
-    nextScene: "ch2_victory",
+    nextScene: "ch2_twist",
     completedChapter: 2,
     targetChapter: 3,
     skillLabel: "Raise Sunstone Relic",
@@ -66,67 +66,74 @@ const BOSS_CONFIGS = {
 const SCENES = {
   ch1_arrival: {
     chapter: 1,
-    type: "Story · Briefing",
-    title: "The Whispering Gate",
+    type: "Prologue · Briefing",
+    mission: "Chapter 1: Secure the Whispering Gate & defeat the Ironbark Golem.",
+    title: "You Are Kaelen — Gatewarden of Aethelgard",
     body:
-      "Mist curls around the rune-carved pillars of the Whispering Gate. Commander Vance, captain of the Silver Vanguard, greets you by the camp brazier.\n\n" +
-      "\"Good, you made it,\" Vance says, resting a hand on his silver hilt. \"Tremors cracked the outer seal. An Ironbark Golem blocks the inner archway—equip your best Fire gear from Patch v2.4 before engaging!\"",
+      "You are Kaelen, an Initiate Gatewarden of the Silver Vanguard, sent to the northern frontier after ancient seals cracked beneath the Whispering Gate.\n\n" +
+      "Commander Vance greets you by the camp brazier, his silver cloak dusted with frost. \"An Ironbark Golem blocks the inner archway,\" Vance says. \"Check your Patch v2.4 armory notes, equip your best Fire weapon above, and bring it down!\"",
     choices: [
       {
         label: "March to the Inner Archway & Confront Ironbark Golem",
         nextScene: "ch1_boss",
-        log: "Marched to the Whispering Gate archway to face Ironbark Golem.",
+        log: "Kaelen marched to the Whispering Gate archway to face Ironbark Golem.",
       },
     ],
   },
   ch1_boss: {
     chapter: 1,
     type: "Boss Combat",
+    mission: "Defeat Ironbark Golem (Weak to Fire; dodge its amber Overhead Slam!).",
     title: "Boss Fight: Ironbark Golem",
     body: "The Ironbark Golem blocks the gate! At 50% HP it activates Armored Bark (+40% physical resistance) and winds up an amber Overhead Slam.",
     bossKey: "ch1_boss",
     choices: [],
   },
-  ch1_victory: {
+  ch1_twist: {
     chapter: 2,
-    type: "Chapter 2 Unlocked",
-    title: "Descent to the Sunken Citadel",
+    type: "Chapter 1 Twist",
+    mission: "Investigate the Vanguard Sigil & descend into the Sunken Citadel.",
+    title: "Twist: A Scorched Vanguard Sigil",
     body:
-      "With the Ironbark Golem felled, the Whispering Gate parts to reveal a flooded staircase descending into the Sunken Citadel. Dense Abyssal Mist chokes the air below.\n\n" +
-      "Your Spoiler Seal has advanced to Chapter 2! New gear and Citadel lore are now unlocked in the Co-Pilot.",
+      "As the Ironbark Golem crumbles, something glints inside its stone core—a scorched Silver Vanguard officer's sigil. An ancient construct couldn't awaken on its own; someone in the Vanguard unlocked it from the inside.\n\n" +
+      "Before you can confront Vance, the gate parts to reveal a flooded staircase descending into the Sunken Citadel. Your Spoiler Seal has advanced to Chapter 2!",
     choices: [
       {
-        label: "Search the upper shrine for the Sunstone Relic",
+        label: "Descend into the Sunken Citadel to uncover the truth",
         nextScene: "ch2_relic",
-        log: "Entered the Sunken Citadel and searched for the Sunstone Relic.",
+        log: "Discovered a scorched Vanguard sigil inside the Golem and descended to Ch. 2.",
       },
     ],
   },
   ch2_relic: {
     chapter: 2,
-    type: "Relic Discovery",
-    title: "The Sunstone Relic",
+    type: "Twist & Relic Discovery",
+    mission: "Claim the Sunstone Relic & confront the Abyssal Leviathan.",
+    title: "The Sunstone Relic & Drowned Scout's Journal",
     body:
-      "Atop a barnacle-crusted pedestal, the Sunstone Relic pulses with warm golden light. Raising it parts the Abyssal Mist, revealing the flooded sanctum—and the coiled silhouette of the Abyssal Leviathan.",
+      "At the flooded shrine, you recover the radiant Sunstone Relic—and beside it, a waterlogged Vanguard scout's journal. Its final entry reads: 'The floodgates were opened BEFORE we arrived. The Sunstone isn't a lantern... it's a vault key.'\n\n" +
+      "Suddenly, the dark waters erupt as the Abyssal Leviathan rises!",
     choices: [
       {
-        label: "Claim the Sunstone Relic & Enter the Flooded Sanctum",
+        label: "Raise the Sunstone Relic & Enter the Flooded Sanctum",
         nextScene: "ch2_boss",
-        log: "Claimed the Sunstone Relic to dispel the Abyssal Mist.",
+        log: "Found the drowned scout's journal and claimed the Sunstone Relic.",
       },
     ],
   },
   ch2_boss: {
     chapter: 2,
     type: "Boss Combat",
+    mission: "Shatter the Leviathan's scales with the Sunstone Relic, then strike with Lightning!",
     title: "Boss Fight: Abyssal Leviathan",
     body: "Hardened scales deflect normal strikes! Use the Sunstone Relic to shatter its scale barrier, then unleash Lightning.",
     bossKey: "ch2_boss",
     choices: [],
   },
-  ch2_victory: {
+  ch2_twist: {
     chapter: 3,
     type: "Chapter 3 Unlocked",
+    mission: "Confront the mastermind behind the Whispering Gate breach.",
     title: "The Obsidian Threshold",
     body:
       "The Leviathan sinks beneath the dark waters. Beyond its sanctum stands an obsidian gate—already unsealed from within.\n\n" +
@@ -141,13 +148,14 @@ const SCENES = {
   },
   ch3_twist: {
     chapter: 3,
-    type: "Plot Twist",
-    title: "The Obsidian Ledger: Vance's Betrayal",
+    type: "Major Plot Twist",
+    mission: "Defeat Vance, Herald of Ash to save Aethelgard!",
+    title: "The Betrayal: Vance, Herald of Ash",
     body:
-      "Standing before the Obsidian Throne is Commander Vance—wreathed in ash and shadow. \"You cleared the Golem and brought me the Sunstone,\" Vance laughs coldly. \"I orchestrated the Whispering Gate breach from the start.\"",
+      "Standing before the Obsidian Throne is Commander Vance—wreathed in ash and shadow. \"You cleared the Golem and brought me the Sunstone,\" Vance laughs coldly. \"I planted the Vanguard sigil at the Whispering Gate and flooded the Citadel to lead you right here!\"",
     choices: [
       {
-        label: "Draw your weapon and face Vance, Herald of Ash",
+        label: "Draw the Aethelgard Crownblade & Face Vance, Herald of Ash",
         nextScene: "ch3_boss",
         log: "Uncovered Commander Vance's betrayal at the Obsidian Throne.",
       },
@@ -156,6 +164,7 @@ const SCENES = {
   ch3_boss: {
     chapter: 3,
     type: "Final Boss Combat",
+    mission: "Final Boss: Survive Phase 1 Vanguard combos & break Phase 2 Obsidian Corruption!",
     title: "Final Boss: Vance, Herald of Ash",
     body: "Phase 1: Silver Vanguard swordsmanship. Phase 2 (<=50% HP): Obsidian Corruption! Equip Aethelgard Crownblade or Radiant skills to break his shield.",
     bossKey: "ch3_boss",
@@ -163,10 +172,12 @@ const SCENES = {
   },
   ch3_epilogue: {
     chapter: 3,
-    type: "Campaign Complete",
-    title: "Chronicle Complete — All Seals Lifted",
+    type: "Victory · Campaign Complete",
+    mission: "VICTORY! All 3 Chapters cleared & Spoiler Seal lifted.",
+    title: "Victory! Chronicle Complete — Aethelgard Saved",
     body:
-      "Vance falls, and the Obsidian Throne crumbles into harmless dust. All 3 Chapters are now unlocked—try re-running the 'Test Spoiler Guardrail' buttons on the right to see how the Co-Pilot now reveals the full truth with Chapter 3 citations!",
+      "Vance falls, and the Obsidian Throne crumbles into harmless dust. You—Kaelen, Gatewarden of Aethelgard—have sealed the breach and saved the realm!\n\n" +
+      "All 3 Chapters are now unlocked. Re-run the 'Test Spoiler Guardrail' buttons on the right to see how the Co-Pilot now reveals the full truth with Chapter 3 citations!",
     choices: [],
   },
 };
@@ -174,7 +185,6 @@ const SCENES = {
 let appState = null;
 let unlockedEquipment = [];
 
-// Local RPG Combat State
 const rpg = {
   playerHp: 120,
   maxHp: 120,
@@ -195,16 +205,23 @@ const el = {
   sealBadge: document.getElementById("spoiler-seal-badge"),
   storagePill: document.getElementById("storage-status-pill"),
   resetBtn: document.getElementById("reset-game-btn"),
+  howToWinBtn: document.getElementById("how-to-win-btn"),
+  howToWinBox: document.getElementById("how-to-win-box"),
+  missionObjectiveText: document.getElementById("mission-objective-text"),
   stepper: document.getElementById("chapter-stepper"),
+  playerHud: document.getElementById("player-hud"),
   playerHpText: document.getElementById("player-hp-text"),
   playerHpBar: document.getElementById("player-hp-bar"),
   playerStmText: document.getElementById("player-stm-text"),
   playerStmBar: document.getElementById("player-stm-bar"),
   equippedWeaponSelect: document.getElementById("equipped-weapon-select"),
   potionCountBadge: document.getElementById("potion-count-badge"),
+  sceneArtWrap: document.getElementById("scene-art-wrap"),
   sceneArtwork: document.getElementById("scene-artwork"),
+  floatingFxLayer: document.getElementById("floating-fx-layer"),
   sceneChapterTag: document.getElementById("scene-chapter-tag"),
   sceneTypeTag: document.getElementById("scene-type-tag"),
+  sceneCard: document.getElementById("scene-card"),
   sceneTitle: document.getElementById("scene-title"),
   sceneBody: document.getElementById("scene-body"),
   bossPanel: document.getElementById("boss-combat-panel"),
@@ -230,6 +247,27 @@ const el = {
   compareBtn: document.getElementById("compare-btn"),
   compareResult: document.getElementById("compare-result"),
 };
+
+function spawnFloatingFx(text, typeClass = "fx-damage") {
+  const popup = document.createElement("div");
+  popup.className = `fx-popup ${typeClass}`;
+  popup.textContent = text;
+  popup.style.left = `${44 + Math.random() * 12}%`;
+  el.floatingFxLayer.appendChild(popup);
+  setTimeout(() => popup.remove(), 950);
+}
+
+function triggerShake(targetEl) {
+  targetEl.classList.remove("shake-hit");
+  void targetEl.offsetWidth;
+  targetEl.classList.add("shake-hit");
+}
+
+function triggerSceneEnter(targetEl) {
+  targetEl.classList.remove("scene-enter");
+  void targetEl.offsetWidth;
+  targetEl.classList.add("scene-enter");
+}
 
 async function apiGet(url) {
   const res = await fetch(url);
@@ -301,8 +339,10 @@ function renderBossHud() {
   }
 
   if (rpg.telegraphingHeavy) {
+    el.bossIntentBox.classList.add("danger");
     el.bossIntentBox.textContent = `WARNING: ${cfg.name} is winding up a Heavy Attack (${cfg.heavyAtk} DMG)! Dodge/Parry now!`;
   } else {
+    el.bossIntentBox.classList.remove("danger");
     el.bossIntentBox.textContent = `Intent: Standard strike (${cfg.baseAtk} DMG).${rpg.counterReady ? " [COUNTER READY: +40% DMG!]" : ""}`;
   }
   updatePlayerHud();
@@ -314,6 +354,7 @@ async function handleBossVictory() {
   el.bossPanel.classList.add("hidden");
   el.sceneFeedback.textContent = cfg.victoryText;
   el.sceneFeedback.className = "scene-feedback success";
+  spawnFloatingFx("VICTORY!", "fx-weakness");
 
   const data = await apiPost("/api/game/advance", {
     player_id: appState.player_id,
@@ -333,6 +374,8 @@ function bossCounterTurn() {
   const dmg = rpg.telegraphingHeavy ? cfg.heavyAtk : cfg.baseAtk;
   rpg.playerHp = Math.max(0, rpg.playerHp - dmg);
   rpg.stamina = Math.min(rpg.maxStamina, rpg.stamina + 15);
+  triggerShake(el.playerHud);
+  spawnFloatingFx(`-${dmg} HP`, "fx-enemy");
   addCombatLog(`<span style="color:#ea580c">${cfg.name} hits you for ${dmg} DMG!</span>`);
 
   if (rpg.playerHp <= 0) {
@@ -356,6 +399,7 @@ function performPlayerAction(actionType) {
     if (rpg.potions <= 0) return;
     rpg.potions -= 1;
     rpg.playerHp = Math.min(rpg.maxHp, rpg.playerHp + 45);
+    spawnFloatingFx("+45 HP", "fx-heal");
     addCombatLog(`<span style="color:#16a34a">Drank Healing Draught (+45 HP).</span>`);
     bossCounterTurn();
     return;
@@ -365,6 +409,7 @@ function performPlayerAction(actionType) {
     if (rpg.stamina < 25) return;
     rpg.stamina -= 25;
     rpg.counterReady = true;
+    spawnFloatingFx("DODGED! +40% NEXT", "fx-heal");
     addCombatLog(`<span style="color:#16a34a">Agile Dodge! Evaded ${cfg.name}'s ${rpg.telegraphingHeavy ? "Heavy Slam" : "strike"} (+40% Counter Ready).</span>`);
     rpg.turn += 1;
     rpg.telegraphingHeavy = rpg.turn % 2 === 0;
@@ -381,18 +426,25 @@ function performPlayerAction(actionType) {
   if (actionType === "skill" && rpg.bossKey === "ch2_boss" && !rpg.scalesCracked) {
     rpg.scalesCracked = true;
     dmg = 25;
+    triggerShake(el.sceneArtWrap);
+    spawnFloatingFx("SCALES CRACKED!", "fx-weakness");
     addCombatLog(`<span style="color:#16a34a">Sunstone Relic shattered Abyssal Leviathan's hardened scales!</span>`);
   } else if (rpg.bossKey === "ch2_boss" && !rpg.scalesCracked) {
     dmg = 5;
+    spawnFloatingFx("5 (RESISTED)", "fx-damage");
     addCombatLog(`<span style="color:#854d0e">Hardened scales deflected your strike (5 DMG)! Use Sunstone Relic or ask Co-Pilot!</span>`);
   } else {
+    triggerShake(el.sceneArtWrap);
     if (weapon.element === cfg.weakness) {
       dmg = Math.round(dmg * 1.35);
+      spawnFloatingFx(`WEAKNESS! -${dmg}`, "fx-weakness");
       addCombatLog(`<strong>Weakness Hit!</strong> ${actionType === "skill" ? cfg.skillLabel : weapon.name} deals <strong>${dmg} DMG</strong>!`);
     } else if (weapon.element === cfg.resists || (rpg.bossPhase2 && rpg.bossKey === "ch1_boss" && weapon.element !== "fire")) {
       dmg = Math.round(dmg * 0.55);
+      spawnFloatingFx(`-${dmg} (RESIST)`, "fx-damage");
       addCombatLog(`<span style="color:#854d0e">Resisted! ${weapon.name} deals only ${dmg} DMG. Check Patch v2.4 / Co-Pilot!</span>`);
     } else {
+      spawnFloatingFx(`-${dmg}`, "fx-damage");
       addCombatLog(`You strike with ${actionType === "skill" ? cfg.skillLabel : weapon.name} for <strong>${dmg} DMG</strong>.`);
     }
   }
@@ -424,11 +476,13 @@ function renderState() {
   });
 
   const scene = SCENES[appState.scene_id] || SCENES.ch1_arrival;
+  el.missionObjectiveText.textContent = scene.mission;
   el.sceneArtwork.src = CHAPTER_ART[scene.chapter] || CHAPTER_ART[1];
   el.sceneChapterTag.textContent = `Chapter ${scene.chapter}`;
   el.sceneTypeTag.textContent = scene.type;
   el.sceneTitle.textContent = scene.title;
   el.sceneBody.textContent = scene.body;
+  triggerSceneEnter(el.sceneCard);
 
   if (scene.bossKey) {
     el.bossPanel.classList.remove("hidden");
@@ -656,6 +710,10 @@ async function init() {
   }
 
   renderState();
+
+  el.howToWinBtn.addEventListener("click", () => {
+    el.howToWinBox.classList.toggle("hidden");
+  });
 
   el.actAttackBtn.addEventListener("click", () => performPlayerAction("attack"));
   el.actSkillBtn.addEventListener("click", () => performPlayerAction("skill"));

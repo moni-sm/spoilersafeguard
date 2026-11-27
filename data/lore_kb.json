@@ -40,6 +40,14 @@
     "content": "Emberblade (Chapter 1 One-Handed Sword): 42 Base Slash + 18 Fire Damage, 1.35 Attack Speed, Burn Tick 14/sec (buffed +15% in Patch v2.4). Synergizes with Pyromancy Spark to melt Ironbark Golem's Armored Bark phase."
   },
   {
+    "source_id": "ch1-lore-sigil",
+    "source_title": "Gatewarden's Field Note: Cracked Vanguard Sigil",
+    "chapter": 1,
+    "category": "Lore",
+    "tags": ["sigil", "whispering gate", "ironbark golem", "mystery", "vance"],
+    "content": "Embedded inside the fallen Ironbark Golem's core is a scorched Silver Vanguard sigil—proof that someone carrying a Vanguard officer's crest deliberately awakened the construct to seal the Whispering Gate."
+  },
+  {
     "source_id": "ch1-gear-oakheart",
     "source_title": "Armory Spec: Oakheart Buckler",
     "chapter": 1,
@@ -118,6 +126,14 @@
     "category": "Equipment",
     "tags": ["tidewarden plate", "armor", "water resistance", "defense"],
     "content": "Tidewarden Plate (Chapter 2 Medium-Heavy Armor): 64 Physical Defense, +35% Water/Abyssal Resistance (buffed +10% in Patch v2.4), Steady Footing (prevents knockback during Tidal Surge). Pairs well with Stormcaller Spear for sustained citadel combat."
+  },
+  {
+    "source_id": "ch2-lore-journal",
+    "source_title": "Drowned Scout's Waterlogged Journal",
+    "chapter": 2,
+    "category": "Lore",
+    "tags": ["scout", "journal", "sunken citadel", "sunstone relic", "floodgates"],
+    "content": "Recovered from the Sunken Citadel's upper shrine, a drowned scout's journal reveals that the floodgates were opened from the inside days before the expedition arrived—and that the Sunstone Relic is actually a vault key for something deeper below."
   },
   {
     "source_id": "ch3-lore-betrayal",

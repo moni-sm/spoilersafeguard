@@ -32,8 +32,32 @@
     <!-- LEFT PANEL: Playable 3-Chapter Illustrated RPG -->
     <section class="panel game-panel" aria-label="Playable Adventure">
       <div class="panel-header">
-        <h2>Chronicles of Aethelgard</h2>
-        <span class="patch-pill">Patch v2.4</span>
+        <div>
+          <h2>Chronicles of Aethelgard</h2>
+          <p class="hero-identity" id="hero-identity-line">
+            Hero: <strong>Kaelen</strong> · Initiate Gatewarden of the Silver Vanguard
+          </p>
+        </div>
+        <div class="header-right-pills">
+          <button id="how-to-win-btn" class="btn-mini" type="button">How to Win?</button>
+          <span class="patch-pill">Patch v2.4</span>
+        </div>
+      </div>
+
+      <!-- How to Play & Win Drawer -->
+      <div id="how-to-win-box" class="how-to-win hidden">
+        <strong>How to Play &amp; Win:</strong>
+        <ul>
+          <li><strong>Your Role:</strong> You are <strong>Kaelen</strong>, an Initiate Gatewarden sent to secure Aethelgard's frontier after ancient seals begin breaking.</li>
+          <li><strong>Victory Condition:</strong> Survive all 3 Chapters and defeat the final boss atop the Obsidian Throne.</li>
+          <li><strong>Combat Tips:</strong> Equip weapons matching boss weaknesses, use <strong>Dodge / Parry</strong> when the boss telegraphs a Heavy Attack (amber warning) to gain <strong>+40% Counter DMG</strong>, and ask the <strong>SpoilerSafe Co-Pilot</strong> on the right for spoiler-free tactics!</li>
+        </ul>
+      </div>
+
+      <!-- Active Mission Objective -->
+      <div class="mission-banner">
+        <span class="mission-label">MISSION:</span>
+        <span id="mission-objective-text">Secure the Whispering Gate with Commander Vance.</span>
       </div>
 
       <!-- Chapter Progress Stepper -->
@@ -55,7 +79,7 @@
       </div>
 
       <!-- Player RPG HUD -->
-      <div class="player-hud">
+      <div class="player-hud" id="player-hud">
         <div class="hud-bars">
           <div class="stat-bar-wrap">
             <div class="stat-label">
@@ -85,14 +109,15 @@
         </div>
       </div>
 
-      <!-- Scene Artwork Banner -->
-      <div class="scene-art-wrap">
+      <!-- Scene Artwork Banner + Floating Combat FX Layer -->
+      <div class="scene-art-wrap" id="scene-art-wrap">
         <img
           id="scene-artwork"
           src="/static/assets/ch1_whispering_gate.jpg"
           alt="Chapter Scene Illustration"
           class="scene-artwork"
         />
+        <div id="floating-fx-layer" class="floating-fx-layer"></div>
         <div class="scene-art-overlay">
           <span id="scene-chapter-tag" class="tag tag-navy">Chapter 1</span>
           <span id="scene-type-tag" class="tag tag-amber">Story</span>

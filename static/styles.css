@@ -28,6 +28,54 @@ body {
   min-height: 100vh;
 }
 
+/* Animations */
+@keyframes sceneEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hitShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px) rotate(-0.6deg); }
+  40% { transform: translateX(7px) rotate(0.6deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.95);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -18px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -48px) scale(0.95);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(234, 88, 12, 0); }
+}
+
+.scene-enter {
+  animation: sceneEnter 0.35s ease-out;
+}
+
+.shake-hit {
+  animation: hitShake 0.36s ease-in-out;
+}
+
 /* Top Bar */
 .topbar {
   background-color: var(--bg-white);
@@ -128,8 +176,28 @@ body {
   font-size: 0.84rem;
   border-radius: 8px;
   padding: 0.5rem 0.9rem;
-  transition: all 0.15s ease;
+  transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
   border: 2px solid transparent;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-mini {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.74rem;
+  border-radius: 6px;
+  padding: 0.22rem 0.6rem;
+  background-color: var(--bg-soft);
+  color: var(--navy-primary);
+  border: 1.5px solid var(--navy-primary);
+}
+
+.btn-mini:hover {
+  background-color: var(--navy-primary);
+  color: var(--bg-white);
 }
 
 .btn-primary {
@@ -150,7 +218,7 @@ body {
 }
 
 .btn-navy:hover:not(:disabled) {
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .btn-emerald {
@@ -160,7 +228,7 @@ body {
 }
 
 .btn-emerald:hover:not(:disabled) {
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .btn:disabled {
@@ -208,8 +276,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-bottom: 0.75rem;
-  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
   border-bottom: 1px solid var(--border-slate);
 }
 
@@ -219,12 +287,63 @@ body {
   font-weight: 800;
 }
 
+.hero-identity {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.header-right-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.how-to-win {
+  background-color: var(--amber-bg);
+  border: 1.5px solid var(--amber);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--navy-dark);
+  animation: sceneEnter 0.2s ease-out;
+}
+
+.how-to-win ul {
+  margin-top: 0.35rem;
+  padding-left: 1.15rem;
+}
+
+.how-to-win li {
+  margin-bottom: 0.2rem;
+}
+
+.mission-banner {
+  background-color: var(--navy-dark);
+  color: var(--bg-white);
+  padding: 0.48rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mission-label {
+  color: var(--orange-bright);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+}
+
 /* Chapter Stepper */
 .stepper {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
   background-color: var(--bg-soft);
   padding: 0.55rem 0.8rem;
   border-radius: 10px;
@@ -238,6 +357,7 @@ body {
   opacity: 0.55;
   font-size: 0.78rem;
   font-weight: 700;
+  transition: opacity 0.2s ease;
 }
 
 .step.active {
@@ -291,7 +411,7 @@ body {
   border: 1.5px solid var(--navy-primary);
   border-radius: 10px;
   padding: 0.65rem 0.85rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.8rem;
 }
 
 @media (max-width: 640px) {
@@ -326,7 +446,7 @@ body {
 
 .bar-fill {
   height: 100%;
-  transition: width 0.25s ease;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bar-hp {
@@ -372,13 +492,13 @@ body {
   font-weight: 700;
 }
 
-/* Scene Artwork */
+/* Scene Artwork + Floating FX */
 .scene-art-wrap {
   position: relative;
   border-radius: 10px;
   overflow: hidden;
   border: 2px solid var(--navy-dark);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.8rem;
   background-color: var(--bg-soft);
 }
 
@@ -387,6 +507,7 @@ body {
   height: 195px;
   object-fit: cover;
   display: block;
+  transition: transform 0.4s ease;
 }
 
 .scene-art-overlay {
@@ -395,7 +516,35 @@ body {
   left: 0.6rem;
   display: flex;
   gap: 0.45rem;
+  z-index: 2;
 }
+
+.floating-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fx-popup {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  font-weight: 900;
+  font-size: 1.15rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 2px solid var(--navy-dark);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+  animation: floatUpFade 0.95s ease-out forwards;
+  white-space: nowrap;
+}
+
+.fx-damage { color: var(--orange-primary); border-color: var(--orange-primary); }
+.fx-weakness { color: var(--emerald); border-color: var(--emerald); }
+.fx-enemy { color: #dc2626; border-color: #dc2626; }
+.fx-heal { color: var(--emerald); border-color: var(--emerald); }
 
 /* Story Scene & Boss Combat */
 .scene-card {
@@ -481,6 +630,10 @@ body {
   margin-bottom: 0.65rem;
 }
 
+.boss-intent.danger {
+  animation: pulseGlow 1.3s infinite;
+}
+
 .combat-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -545,13 +698,14 @@ body {
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .choice-btn:hover {
   background-color: var(--orange-primary);
   border-color: var(--orange-primary);
   color: var(--bg-white);
+  transform: translateX(3px);
 }
 
 /* Expedition Log */
@@ -668,7 +822,7 @@ body {
 
 /* Chat Feed */
 .chat-messages {
-  height: 430px;
+  height: 455px;
   overflow-y: auto;
   background-color: var(--bg-soft);
   border: 1px solid var(--border-slate);
@@ -685,6 +839,7 @@ body {
   border-radius: 10px;
   font-size: 0.88rem;
   max-width: 92%;
+  animation: sceneEnter 0.2s ease-out;
 }
 
 .msg-user {

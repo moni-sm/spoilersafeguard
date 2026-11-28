@@ -4,12 +4,6 @@ const CHAPTER_ART = {
   3: "/static/assets/gta_ch3_penthouse.png",
 };
 
-const CHAPTER_ART_FALLBACK = {
-  1: "/static/assets/ch1_whispering_gate.jpg",
-  2: "/static/assets/ch2_sunken_citadel.jpg",
-  3: "/static/assets/ch3_obsidian_throne.jpg",
-};
-
 const CHAPTER_STEP_LABELS = {
   1: { unlocked: "Chapter I: Southport Docks", locked: "Chapter I: Locked" },
   2: { unlocked: "Chapter II: Mirage Vault", locked: "Chapter II: Locked" },
@@ -1684,7 +1678,7 @@ function renderState() {
   lastArtworkSrc = nextArt;
   el.sceneArtwork.onerror = () => {
     el.sceneArtwork.onerror = null;
-    el.sceneArtwork.src = CHAPTER_ART_FALLBACK[scene.chapter] || CHAPTER_ART_FALLBACK[1];
+    el.sceneArtwork.src = CHAPTER_ART[1];
   };
   el.sceneArtwork.src = nextArt;
   syncAmbientParticles(scene.chapter);

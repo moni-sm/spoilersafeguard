@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpoilerSafeGuard — GTA: Vice Syndicate</title>
-  <link rel="stylesheet" href="/static/styles.css?v=4.0" />
+  <link rel="stylesheet" href="/static/styles.css?v=4.1" />
 </head>
 <body>
-  <!-- LOGIN + STORY CONTEXT + OPERATOR IDENTITY SELECTION MODAL -->
+  <!-- CLEAN, FRIENDLY WELCOME & CREW SELECTION MODAL -->
   <div id="intro-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card modal-wide">
       <div class="modal-top">
@@ -16,93 +16,72 @@
           <button type="button" class="btn-mini voice-pill-btn active" id="modal-voice-toggle-btn" title="Voice is ON (Click to Mute)">
             🔊 Voice: ON
           </button>
-          <span class="badge-emerald-sm">SpoilerSafeGuard Fixer-OS v2.4</span>
+          <button type="button" class="btn-ai-micro" id="modal-speak-btn" title="Listen to heist setup and dossier">
+            🔊 Read Intro
+          </button>
         </div>
       </div>
-      <h2 id="modal-title">SIGN IN &amp; CLAIM YOUR CREW IDENTITY</h2>
+      <h2 id="modal-title">CHOOSE YOUR SPECIALIST &amp; START HEIST</h2>
 
-      <!-- STORY & WORLD CONTEXT BRIEFING -->
       <div class="modal-story">
-        <strong>🌆 VICE CITY, 02:14 AM — THE SETUP:</strong>
-        Three high-stakes Syndicate vaults hold <strong>$9,200,000</strong> in black-market bearer bonds—starting tonight at
-        <strong>Southport Neon Docks</strong>. Veteran fixer <strong>Marcus "Vance" Castellano</strong> is recruiting one specialist
-        and issuing an encrypted <strong>Fixer-OS AI Phone</strong>: it feeds you verified gun specs, boss weak points, and
-        <strong>Street Patch v2.4</strong> notes for your current heist while <strong>strictly redacting future acts &amp; plot twists</strong>
-        so concurrent players never spoil each other's run.
+        <strong>🌆 Vice City, 02:14 AM:</strong> Clear 3 high-stakes Syndicate vaults (<strong>$9.2M</strong> take) with your
+        encrypted <strong>Fixer-OS AI Phone</strong>—get verified boss tactics &amp; <strong>Patch v2.4</strong> gun specs while
+        future acts &amp; plot twists stay <strong>100% spoiler-shielded</strong>.
       </div>
 
-      <!-- STEP 1: SMALL OPERATOR LOGIN -->
-      <div class="login-box">
-        <div class="login-box-header">
-          <h3 class="modal-subtitle">1. Operator Sign-In (Saves Your Chapter Seal &amp; Progress)</h3>
-          <button type="button" class="btn-mini" id="guest-fill-btn">⚡ Quick Guest Fill</button>
-        </div>
-        <div class="login-fields-grid">
-          <div class="login-field">
-            <label for="login-username-input">Street Callsign (Optional — blank starts instant Guest)</label>
-            <input
-              id="login-username-input"
-              type="text"
-              maxlength="32"
-              placeholder="Leave blank for 1-click Guest, or enter Callsign..."
-              autocomplete="off"
-            />
-          </div>
-          <div class="login-field">
-            <label for="login-pin-input">4-Digit Crew PIN (Optional)</label>
-            <input
-              id="login-pin-input"
-              type="password"
-              maxlength="12"
-              placeholder="e.g. 2026"
-              autocomplete="off"
-            />
-          </div>
-        </div>
-        <p class="login-hint" id="login-error-msg">
-          Logging in with the same Callsign + PIN restores your exact Act Clearance; switching Callsigns creates an isolated session!
-        </p>
-      </div>
-
-      <!-- STEP 2: SELECT IDENTITY + LIVE DOSSIER CONTEXT -->
-      <h3 class="modal-subtitle">2. Select Your Heist Identity</h3>
+      <!-- STEP 1: SELECT SPECIALIST -->
       <div class="character-grid" id="character-grid">
         <button type="button" class="char-card selected" data-char="rico">
           <div class="char-title">🧨 Rico Morales</div>
-          <div class="char-role">Demolition &amp; Getaway Wheelman</div>
-          <p class="char-perk">Starts with <strong>Thermal Breacher SMG</strong> · 125 HP · +15% Thermal DMG</p>
+          <div class="char-role">Demolition &amp; Wheelman</div>
+          <p class="char-perk"><strong>Thermal SMG</strong> · 125 HP · +15% Thermal</p>
         </button>
         <button type="button" class="char-card" data-char="maya">
           <div class="char-title">💻 Maya Lin</div>
-          <div class="char-role">Ex-FIB Ghost Hacker &amp; Marksman</div>
-          <p class="char-perk">Starts with <strong>Suppressed Bullpup Rifle</strong> · 110 HP · 125 Stamina</p>
+          <div class="char-role">Ghost Hacker &amp; Marksman</div>
+          <p class="char-perk"><strong>Bullpup Rifle</strong> · 110 HP · 125 Stamina</p>
         </button>
         <button type="button" class="char-card" data-char="dante">
           <div class="char-title">🔫 Dante Cole</div>
-          <div class="char-role">Heavy Syndicate Enforcer</div>
-          <p class="char-perk">Starts with <strong>Thermal Breacher SMG</strong> · 145 HP · 3 Armor Plates</p>
+          <div class="char-role">Heavy Enforcer</div>
+          <p class="char-perk"><strong>Thermal SMG</strong> · 145 HP · 3 Armor Plates</p>
         </button>
       </div>
 
-      <!-- DYNAMIC SELECTED IDENTITY CONTEXT PANEL -->
+      <!-- COMPACT DOSSIER PREVIEW -->
       <div class="identity-context-card" id="identity-context-card">
-        <div class="identity-card-header">
-          <div class="identity-context-tag" id="identity-context-tag">SELECTED DOSSIER · RICO MORALES</div>
-          <button type="button" class="btn-ai-micro" id="modal-speak-btn" title="Listen to heist setup and dossier">
-            🔊 Read Briefing Aloud
-          </button>
-        </div>
+        <div class="identity-context-tag" id="identity-context-tag">SELECTED DOSSIER · RICO MORALES</div>
         <p id="identity-context-text">
-          Former Southport street racer and thermite breach specialist. Vance hired you to blow the Pier 4 container locks and melt heavy armored blockades before sirens box the crew in.
+          Former Southport street racer and thermite breach specialist. Vance hired you to blow the Pier 4 container locks and melt heavy armored blockades.
         </p>
       </div>
 
-      <div class="modal-footer">
-        <p class="modal-tip">📱 Your Callsign &amp; Identity sync directly with Fixer-OS Wiretap AI!</p>
+      <!-- COMPACT INLINE OPTIONAL CALLSIGN + START BUTTON -->
+      <div class="modal-launch-bar">
+        <div class="modal-inline-inputs">
+          <input
+            id="login-username-input"
+            type="text"
+            maxlength="32"
+            placeholder="Callsign (optional — blank = Guest)"
+            autocomplete="off"
+          />
+          <input
+            id="login-pin-input"
+            type="password"
+            maxlength="12"
+            placeholder="PIN (opt)"
+            autocomplete="off"
+          />
+          <button type="button" class="btn-mini" id="guest-fill-btn" title="Auto-fill a random Callsign">🎲 Random</button>
+        </div>
         <button id="start-game-btn" class="btn btn-primary btn-lg" type="button">
-          SIGN IN &amp; START HEIST →
+          ▶ START HEIST
         </button>
       </div>
+      <p class="login-hint" id="login-error-msg">
+        Click <strong>▶ START HEIST</strong> for instant play, or enter a Callsign + PIN to save &amp; isolate your progress.
+      </p>
     </div>
   </div>
 
@@ -227,8 +206,8 @@
           </div>
         </div>
 
-        <!-- GTA MINI-RADAR + OPERATOR TRI-BAR HUD -->
-        <div class="player-hud" id="player-hud">
+        <!-- GTA MINI-RADAR + OPERATOR TRI-BAR HUD (Shown automatically during Boss Shootouts) -->
+        <div class="player-hud hidden" id="player-hud">
           <div class="gta-radar-wrap">
             <div class="gta-radar" id="gta-radar" aria-hidden="true">
               <div class="radar-grid-h"></div>
@@ -389,21 +368,21 @@
 
           <div id="scene-feedback" class="scene-feedback hidden"></div>
 
-          <!-- CONTEXTUAL "HAVE A DOUBT OR STUCK? ASK AI" HELPER BAR -->
+          <div id="scene-choices" class="choices-list"></div>
+
+          <!-- CLEAN 1-LINE AI HINT CHIPS -->
           <div id="ai-doubt-helper" class="ai-doubt-helper">
             <div class="ai-doubt-title">
-              <span>🤖</span>
-              <strong id="ai-doubt-heading">Have a doubt or stuck on this step? Ask Fixer-OS AI:</strong>
+              <span>💡</span>
+              <strong id="ai-doubt-heading">Need a spoiler-safe hint?</strong>
             </div>
             <div id="ai-doubt-chips" class="ai-doubt-chips"></div>
           </div>
 
           <div id="hesitation-nudge" class="hesitation-nudge hidden">
-            <span>💡 Taking a moment to decide? You can ask AI for spoiler-safe help before picking!</span>
-            <button type="button" class="btn-ai-micro" id="hesitation-ask-btn">🤖 Ask AI Now</button>
+            <span>💡 Need help deciding?</span>
+            <button type="button" class="btn-ai-micro" id="hesitation-ask-btn">🤖 Ask AI</button>
           </div>
-
-          <div id="scene-choices" class="choices-list"></div>
         </article>
 
         <!-- Collapsible RAG Gate Telemetry + Heist Wire Log (Keeps Home Screen Zero-Scroll!) -->
@@ -550,6 +529,6 @@
     </aside>
   </div>
 
-  <script src="/static/app.js?v=4.0"></script>
+  <script src="/static/app.js?v=4.1"></script>
 </body>
 </html>

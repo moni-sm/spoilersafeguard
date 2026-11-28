@@ -1704,6 +1704,7 @@ function renderState() {
   }
 
   if (scene.bossKey) {
+    if (el.playerHud) el.playerHud.classList.remove("hidden");
     el.bossPanel.classList.remove("hidden");
     if (rpg.bossKey !== scene.bossKey) {
       initBossCombat(scene.bossKey);
@@ -1712,6 +1713,7 @@ function renderState() {
     }
   } else {
     rpg.bossKey = null;
+    if (el.playerHud) el.playerHud.classList.add("hidden");
     el.bossPanel.classList.add("hidden");
   }
 
@@ -2153,7 +2155,7 @@ async function performOperatorLogin() {
     }
   } finally {
     el.startGameBtn.disabled = false;
-    el.startGameBtn.textContent = "SIGN IN & START HEIST →";
+    el.startGameBtn.textContent = "▶ START HEIST";
   }
 }
 

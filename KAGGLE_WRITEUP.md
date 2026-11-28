@@ -58,5 +58,5 @@ We benchmarked a **Naive Unfiltered RAG Baseline** (standard top-5 retrieval acr
 ## 6. Reproducibility & Submission Links Checklist
 
 - **Public GitHub Repository**: `https://github.com/moni-sm/spoilersafeguard` (MIT Licensed)
-- **Live Cloud Run Demo**: Deploy via `./deploy_cloudrun.sh` or `.\deploy_cloudrun.ps1` (Project: `geminisprints26blr-3869`)
+- **Live Cloud Run Demo**: `https://spoilersafe-copilot-xzrk6ewbbq-uc.a.run.app` (Service `spoilersafe-copilot` in `us-central1`, Project `geminisprints26blr-3869`)
 - **Automated Verification**: `pytest tests/test_spoiler_gate.py -v` and `python benchmark_spoiler_gate.py`

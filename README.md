@@ -2,6 +2,9 @@
 
 **SpoilerSafeGuard** is a full-stack, chapter-gated AI gaming companion (**Fixer-OS**) embedded directly inside a playable 3-Act story-driven RPG/heist campaign (**GTA: Vice Syndicate**), built for **Gemini 4 Sprints**.
 
+- **Live Cloud Run Demo**: [https://spoilersafe-copilot-xzrk6ewbbq-uc.a.run.app](https://spoilersafe-copilot-xzrk6ewbbq-uc.a.run.app)
+- **Public GitHub Repo**: [https://github.com/moni-sm/spoilersafeguard](https://github.com/moni-sm/spoilersafeguard)
+
 ---
 
 ## Problem Statement, Target User & Solution Overview

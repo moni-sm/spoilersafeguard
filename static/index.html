@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpoilerSafeGuard — GTA: Vice Syndicate</title>
-  <link rel="stylesheet" href="/static/styles.css?v=3.5" />
+  <link rel="stylesheet" href="/static/styles.css?v=3.6" />
 </head>
 <body>
   <!-- LOGIN + STORY CONTEXT + OPERATOR IDENTITY SELECTION MODAL -->
@@ -12,7 +12,12 @@
     <div class="modal-card modal-wide">
       <div class="modal-top">
         <span class="tag tag-gta">GTA: VICE SYNDICATE · SPOILERSAFEGUARD</span>
-        <span class="badge-emerald-sm">SpoilerSafeGuard Fixer-OS v2.4</span>
+        <div class="modal-top-right">
+          <button type="button" class="btn-mini voice-pill-btn active" id="modal-voice-toggle-btn" title="Mute or Unmute Voice-Over">
+            🔊 Voice ON · Mute
+          </button>
+          <span class="badge-emerald-sm">SpoilerSafeGuard Fixer-OS v2.4</span>
+        </div>
       </div>
       <h2 id="modal-title">SIGN IN &amp; CLAIM YOUR CREW IDENTITY</h2>
 
@@ -125,9 +130,9 @@
     <div class="topbar-actions">
       <!-- LIVE VOICE-OVER CONTROLS & RADIO WAVEFORM -->
       <div class="voice-hud-group" id="voice-hud-group">
-        <button id="voice-toggle-btn" class="btn-mini voice-pill-btn active" type="button" title="Toggle Auto Voice-Over Narration">
+        <button id="voice-toggle-btn" class="btn-mini voice-pill-btn active" type="button" title="Mute or Unmute Voice-Over Narration">
           <span id="voice-toggle-icon">🔊</span>
-          <span id="voice-toggle-label">Voice: ON</span>
+          <span id="voice-toggle-label">Voice ON · Mute</span>
           <span class="voice-eq hidden" id="voice-eq" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
           </span>
@@ -453,7 +458,12 @@
           <h2>📱 SPOILERSAFEGUARD AI</h2>
           <span class="drawer-sub">Fixer-OS Wiretap &amp; Ammu-Bench</span>
         </div>
-        <button id="close-copilot-btn" class="btn-close" type="button" aria-label="Close Phone">✕</button>
+        <div class="drawer-header-actions">
+          <button id="drawer-voice-toggle-btn" class="btn-mini voice-pill-btn active" type="button" title="Mute or Unmute AI Voice">
+            🔊 Mute
+          </button>
+          <button id="close-copilot-btn" class="btn-close" type="button" aria-label="Close Phone">✕</button>
+        </div>
       </div>
 
       <div class="tabs drawer-tabs" role="tablist">
@@ -531,6 +541,6 @@
     </aside>
   </div>
 
-  <script src="/static/app.js?v=3.5"></script>
+  <script src="/static/app.js?v=3.6"></script>
 </body>
 </html>

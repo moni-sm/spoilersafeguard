@@ -475,6 +475,7 @@ let voiceSpeed = Number(localStorage.getItem(VOICE_SPEED_STORAGE_KEY)) || 1.15;
 if (!VOICE_SPEED_STEPS.includes(voiceSpeed)) voiceSpeed = 1.15;
 let cachedVoices = [];
 let activeRecognition = null;
+let isCurrentlySpeaking = false;
 
 const SCENE_AI_SUGGESTIONS = {
   ch1_arrival: {
@@ -594,12 +595,14 @@ const el = {
   identityContextTag: document.getElementById("identity-context-tag"),
   identityContextText: document.getElementById("identity-context-text"),
   modalSpeakBtn: document.getElementById("modal-speak-btn"),
+  modalVoiceToggleBtn: document.getElementById("modal-voice-toggle-btn"),
   voiceToggleBtn: document.getElementById("voice-toggle-btn"),
   voiceToggleIcon: document.getElementById("voice-toggle-icon"),
   voiceToggleLabel: document.getElementById("voice-toggle-label"),
   voiceEq: document.getElementById("voice-eq"),
   voiceSpeedBtn: document.getElementById("voice-speed-btn"),
   voiceStopBtn: document.getElementById("voice-stop-btn"),
+  drawerVoiceToggleBtn: document.getElementById("drawer-voice-toggle-btn"),
   switchUserBtn: document.getElementById("switch-user-btn"),
   activeUserLabel: document.getElementById("active-user-label"),
   characterGrid: document.getElementById("character-grid"),
@@ -841,6 +844,7 @@ function pickPreferredVoice(persona = "fixer") {
 }
 
 function setSpeakingUiState(isSpeaking) {
+  isCurrentlySpeaking = Boolean(isSpeaking);
   if (el.voiceEq) el.voiceEq.classList.toggle("hidden", !isSpeaking);
   if (el.voiceStopBtn) el.voiceStopBtn.classList.toggle("hidden", !isSpeaking);
 }
@@ -855,15 +859,45 @@ function stopVoiceOver() {
 function renderVoiceControls() {
   if (el.voiceToggleBtn) {
     el.voiceToggleBtn.classList.toggle("active", voiceEnabled);
+    el.voiceToggleBtn.classList.toggle("muted", !voiceEnabled);
+    el.voiceToggleBtn.setAttribute("aria-pressed", String(!voiceEnabled));
   }
   if (el.voiceToggleIcon) {
     el.voiceToggleIcon.textContent = voiceEnabled ? "🔊" : "🔇";
   }
   if (el.voiceToggleLabel) {
-    el.voiceToggleLabel.textContent = voiceEnabled ? "Voice: ON" : "Muted";
+    el.voiceToggleLabel.textContent = voiceEnabled ? "Voice ON · Mute" : "Voice Muted";
+  }
+  if (el.modalVoiceToggleBtn) {
+    el.modalVoiceToggleBtn.classList.toggle("active", voiceEnabled);
+    el.modalVoiceToggleBtn.classList.toggle("muted", !voiceEnabled);
+    el.modalVoiceToggleBtn.textContent = voiceEnabled ? "🔊 Voice ON · Mute" : "🔇 Voice Muted";
+    el.modalVoiceToggleBtn.setAttribute("aria-pressed", String(!voiceEnabled));
+  }
+  if (el.drawerVoiceToggleBtn) {
+    el.drawerVoiceToggleBtn.classList.toggle("active", voiceEnabled);
+    el.drawerVoiceToggleBtn.classList.toggle("muted", !voiceEnabled);
+    el.drawerVoiceToggleBtn.textContent = voiceEnabled ? "🔊 Mute" : "🔇 Muted";
+    el.drawerVoiceToggleBtn.setAttribute("aria-pressed", String(!voiceEnabled));
   }
   if (el.voiceSpeedBtn) {
     el.voiceSpeedBtn.textContent = `${voiceSpeed}x`;
+  }
+}
+
+function toggleVoiceMute() {
+  voiceEnabled = !voiceEnabled;
+  try {
+    localStorage.setItem(VOICE_ENABLED_STORAGE_KEY, String(voiceEnabled));
+  } catch (_) {}
+  renderVoiceControls();
+  if (!voiceEnabled) {
+    stopVoiceOver();
+  } else if (el.introModal && !el.introModal.classList.contains("hidden")) {
+    const hero = HERO_CLASSES[selectedCharKey] || HERO_CLASSES.rico;
+    speakText(`Vice City Heist Setup. ${hero.name}: ${hero.dossierBio}`, { persona: "fixer", force: true });
+  } else {
+    narrateCurrentScene({ force: true });
   }
 }
 
@@ -899,23 +933,11 @@ function setupVoiceFeatures() {
   }
   renderVoiceControls();
 
-  if (el.voiceToggleBtn) {
-    el.voiceToggleBtn.addEventListener("click", () => {
-      voiceEnabled = !voiceEnabled;
-      try {
-        localStorage.setItem(VOICE_ENABLED_STORAGE_KEY, String(voiceEnabled));
-      } catch (_) {}
-      renderVoiceControls();
-      if (!voiceEnabled) {
-        stopVoiceOver();
-      } else if (el.introModal && !el.introModal.classList.contains("hidden")) {
-        const hero = HERO_CLASSES[selectedCharKey] || HERO_CLASSES.rico;
-        speakText(`Vice City Heist Setup. ${hero.name}: ${hero.dossierBio}`, { persona: "fixer", force: true });
-      } else {
-        narrateCurrentScene({ force: true });
-      }
-    });
-  }
+  [el.voiceToggleBtn, el.modalVoiceToggleBtn, el.drawerVoiceToggleBtn].forEach((btn) => {
+    if (btn) {
+      btn.addEventListener("click", toggleVoiceMute);
+    }
+  });
 
   if (el.voiceSpeedBtn) {
     el.voiceSpeedBtn.addEventListener("click", () => {
@@ -934,12 +956,20 @@ function setupVoiceFeatures() {
 
   if (el.sceneSpeakBtn) {
     el.sceneSpeakBtn.addEventListener("click", () => {
+      if (isCurrentlySpeaking) {
+        stopVoiceOver();
+        return;
+      }
       narrateCurrentScene({ force: true });
     });
   }
 
   if (el.modalSpeakBtn) {
     el.modalSpeakBtn.addEventListener("click", () => {
+      if (isCurrentlySpeaking) {
+        stopVoiceOver();
+        return;
+      }
       const hero = HERO_CLASSES[selectedCharKey] || HERO_CLASSES.rico;
       speakText(
         `Vice City, 2:14 AM. Three Syndicate vaults hold 9.2 million dollars, starting at Southport Neon Docks. Fixer Marcus Vance issues an encrypted Fixer-OS phone that gives you Patch 2.4 intel while blocking future spoilers. Selected Identity: ${hero.name}, ${hero.role}. ${hero.dossierBio}`,
@@ -1853,7 +1883,13 @@ function appendChatMessage(role, content, citations = [], spoilerBlocked = false
     speakBtn.type = "button";
     speakBtn.className = "msg-speak-btn";
     speakBtn.textContent = "🔊 Listen";
-    speakBtn.addEventListener("click", () => speakText(content, { persona: "ai", force: true }));
+    speakBtn.addEventListener("click", () => {
+      if (isCurrentlySpeaking) {
+        stopVoiceOver();
+        return;
+      }
+      speakText(content, { persona: "ai", force: true });
+    });
     header.appendChild(speakBtn);
     wrap.appendChild(header);
 
@@ -1993,7 +2029,13 @@ async function runCompare() {
     const cmpSpeak = document.getElementById("compare-speak-btn");
     const verdictSpeech = `Ammu-Bench Verdict: ${res.patch_v24_impact}. ${res.boss_matchup_verdict}`;
     if (cmpSpeak) {
-      cmpSpeak.addEventListener("click", () => speakText(verdictSpeech, { persona: "ai", force: true }));
+      cmpSpeak.addEventListener("click", () => {
+        if (isCurrentlySpeaking) {
+          stopVoiceOver();
+          return;
+        }
+        speakText(verdictSpeech, { persona: "ai", force: true });
+      });
     }
     speakText(verdictSpeech, { persona: "ai" });
   } catch (err) {

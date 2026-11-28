@@ -470,7 +470,10 @@ let lastArtworkSrc = "";
 let ambientChapterTheme = null;
 let hesitationTimer = null;
 let lastNarratedSceneKey = "";
-let voiceEnabled = localStorage.getItem(VOICE_ENABLED_STORAGE_KEY) !== "false";
+let voiceEnabled = true;
+try {
+  localStorage.removeItem(VOICE_ENABLED_STORAGE_KEY);
+} catch (_) {}
 let voiceSpeed = Number(localStorage.getItem(VOICE_SPEED_STORAGE_KEY)) || 1.15;
 if (!VOICE_SPEED_STEPS.includes(voiceSpeed)) voiceSpeed = 1.15;
 let cachedVoices = [];
@@ -857,27 +860,33 @@ function stopVoiceOver() {
 }
 
 function renderVoiceControls() {
+  const titleHint = voiceEnabled
+    ? "Voice is ON by default (Click to Mute)"
+    : "Voice is Muted (Click to Unmute)";
   if (el.voiceToggleBtn) {
     el.voiceToggleBtn.classList.toggle("active", voiceEnabled);
     el.voiceToggleBtn.classList.toggle("muted", !voiceEnabled);
+    el.voiceToggleBtn.title = titleHint;
     el.voiceToggleBtn.setAttribute("aria-pressed", String(!voiceEnabled));
   }
   if (el.voiceToggleIcon) {
     el.voiceToggleIcon.textContent = voiceEnabled ? "🔊" : "🔇";
   }
   if (el.voiceToggleLabel) {
-    el.voiceToggleLabel.textContent = voiceEnabled ? "Voice ON · Mute" : "Voice Muted";
+    el.voiceToggleLabel.textContent = voiceEnabled ? "Voice: ON" : "Muted";
   }
   if (el.modalVoiceToggleBtn) {
     el.modalVoiceToggleBtn.classList.toggle("active", voiceEnabled);
     el.modalVoiceToggleBtn.classList.toggle("muted", !voiceEnabled);
-    el.modalVoiceToggleBtn.textContent = voiceEnabled ? "🔊 Voice ON · Mute" : "🔇 Voice Muted";
+    el.modalVoiceToggleBtn.textContent = voiceEnabled ? "🔊 Voice: ON" : "🔇 Muted";
+    el.modalVoiceToggleBtn.title = titleHint;
     el.modalVoiceToggleBtn.setAttribute("aria-pressed", String(!voiceEnabled));
   }
   if (el.drawerVoiceToggleBtn) {
     el.drawerVoiceToggleBtn.classList.toggle("active", voiceEnabled);
     el.drawerVoiceToggleBtn.classList.toggle("muted", !voiceEnabled);
-    el.drawerVoiceToggleBtn.textContent = voiceEnabled ? "🔊 Mute" : "🔇 Muted";
+    el.drawerVoiceToggleBtn.textContent = voiceEnabled ? "🔊 Voice: ON" : "🔇 Muted";
+    el.drawerVoiceToggleBtn.title = titleHint;
     el.drawerVoiceToggleBtn.setAttribute("aria-pressed", String(!voiceEnabled));
   }
   if (el.voiceSpeedBtn) {
@@ -887,9 +896,6 @@ function renderVoiceControls() {
 
 function toggleVoiceMute() {
   voiceEnabled = !voiceEnabled;
-  try {
-    localStorage.setItem(VOICE_ENABLED_STORAGE_KEY, String(voiceEnabled));
-  } catch (_) {}
   renderVoiceControls();
   if (!voiceEnabled) {
     stopVoiceOver();

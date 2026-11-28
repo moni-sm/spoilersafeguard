@@ -43,6 +43,12 @@ if ($env:GEMINI_SECRET_NAME) {
     --region $REGION `
     --platform managed `
     --allow-unauthenticated `
+    --memory 512Mi `
+    --cpu 1 `
+    --concurrency 80 `
+    --min-instances 0 `
+    --max-instances 5 `
+    --timeout 120 `
     --set-secrets "GEMINI_API_KEY=$($env:GEMINI_SECRET_NAME):latest" `
     --set-env-vars ($envVars -join ",")
 } else {
@@ -52,5 +58,11 @@ if ($env:GEMINI_SECRET_NAME) {
     --region $REGION `
     --platform managed `
     --allow-unauthenticated `
+    --memory 512Mi `
+    --cpu 1 `
+    --concurrency 80 `
+    --min-instances 0 `
+    --max-instances 5 `
+    --timeout 120 `
     --set-env-vars ($envVars -join ",")
 }

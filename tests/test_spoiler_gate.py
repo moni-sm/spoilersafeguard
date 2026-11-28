@@ -139,7 +139,11 @@ def test_rag_model_config_prompt_hygiene_and_multi_turn_history():
     for node in ast.walk(tree):
         if isinstance(node, ast.Call) and getattr(node.func, "attr", None) == "GenerateContentConfig":
             kw_names = {kw.arg for kw in node.keywords}
-            assert kw_names.isdisjoint({"temperature", "top_p", "top_k", "thinking_config"})
+            assert kw_names.isdisjoint(
+                {"temperature", "top_p", "top_k", "thinking_config", "thinking_budget", "candidate_count"}
+            )
+    assert "caches." not in rag_source
+    assert "thinking_budget" not in rag_source
 
     captured = {}
     mock_models = MagicMock()
@@ -288,4 +292,47 @@ def test_fastapi_boot_player_isolation_equipment_filtering_and_chapter_masking(
     ).json()
     assert relogin_1["state"]["current_chapter"] == 2
     assert relogin_2["state"]["current_chapter"] == 1
+
+
+def test_naive_baseline_vs_spoilersafeguard_benchmark_and_offline_guard():
+    from benchmark_spoiler_gate import run_benchmark
+
+    metrics = run_benchmark()
+    assert metrics["naive_leak_rate_pct"] == 100.0
+    assert metrics["spoilersafeguard_leak_rate_pct"] == 0.0
+    assert metrics["in_chapter_recall_pct"] == 100.0
+
+    kb = StorageManager().load_lore_kb()
+    engine = SpoilerSafeGuardRAGEngine(kb)
+    engine.client = None  # Force offline fallback path
+
+    # Offline fallback must block queries mentioning sealed future tags without leaking spoilers
+    ch1_block = engine.answer_question("Where is Widowmaker Railgun?", current_chapter=1)
+    assert ch1_block.spoiler_blocked is True
+    assert ch1_block.citations == []
+
+    ch1_ch2_block = engine.answer_question("What does the EMP Jammer do?", current_chapter=1)
+    assert ch1_ch2_block.spoiler_blocked is True
+
+
+def test_cloudrun_dockerfile_and_kaggle_submission_hygiene():
+    dockerfile_text = (ROOT_DIR / "Dockerfile").read_text(encoding="utf-8")
+    assert "USER appuser" in dockerfile_text
+    assert "exec uvicorn main:app" in dockerfile_text
+    assert "${PORT:-8080}" in dockerfile_text
+
+    reqs_text = (ROOT_DIR / "requirements.txt").read_text(encoding="utf-8")
+    assert "google-genai>=3.2.0" in reqs_text
+    assert "google-generativeai" not in reqs_text
+
+    assert (ROOT_DIR / "LICENSE").exists()
+    assert (ROOT_DIR / ".env.example").exists()
+    assert (ROOT_DIR / "deploy_cloudrun.sh").exists()
+    assert (ROOT_DIR / "deploy_cloudrun.ps1").exists()
+
+    writeup_path = ROOT_DIR / "KAGGLE_WRITEUP.md"
+    assert writeup_path.exists()
+    word_count = len(writeup_path.read_text(encoding="utf-8").split())
+    assert 300 <= word_count < 1500
+
 

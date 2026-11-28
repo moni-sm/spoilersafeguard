@@ -2094,17 +2094,14 @@ function renderChatHistoryForActiveSession() {
 }
 
 async function performOperatorLogin() {
-  const rawName = (el.loginUsernameInput ? el.loginUsernameInput.value : "").trim();
+  let rawName = (el.loginUsernameInput ? el.loginUsernameInput.value : "").trim();
   const rawPin = (el.loginPinInput ? el.loginPinInput.value : "").trim();
 
   if (!rawName) {
-    if (el.loginErrorMsg) {
-      el.loginErrorMsg.textContent =
-        "⚠️ Enter a Street Callsign / Username above (or click '⚡ Quick Guest Fill') to sign in!";
-      el.loginErrorMsg.classList.add("error");
+    rawName = `Guest_${Math.floor(100 + Math.random() * 900)}`;
+    if (el.loginUsernameInput) {
+      el.loginUsernameInput.value = rawName;
     }
-    if (el.loginUsernameInput) el.loginUsernameInput.focus();
-    return;
   }
 
   el.startGameBtn.disabled = true;

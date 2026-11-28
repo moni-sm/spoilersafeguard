@@ -22,6 +22,11 @@ load_dotenv()
 
 logger = logging.getLogger("spoilersafeguard.rag")
 
+DEFAULT_GEMINI_CHAT_MODEL = "gemini-4-hydrogen"
+SUPPORTED_GEMINI_4_MODELS = ("gemini-4-hydrogen", "gemini-4-neon")
+FALLBACK_CHAT_MODELS = ["gemini-2.5-flash"]
+DEFAULT_GEMINI_EMBEDDING_MODEL = "gemini-embedding-001"
+
 
 class _GeminiRAGAnswer(BaseModel):
     answer: str = Field(description="Grounded answer with inline citations like [Source Title | Ch. X].")
@@ -47,9 +52,9 @@ class SpoilerSafeGuardRAGEngine:
     def __init__(self, chunks: List[LoreChunk]) -> None:
         self.chunks = chunks
         self.api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-        self.chat_model = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
-        self.fallback_chat_models = ["gemini-2.5-flash"]
-        self.embed_model = os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
+        self.chat_model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_CHAT_MODEL)
+        self.fallback_chat_models = list(FALLBACK_CHAT_MODELS)
+        self.embed_model = os.getenv("GEMINI_EMBEDDING_MODEL", DEFAULT_GEMINI_EMBEDDING_MODEL)
         self.client: Optional[genai.Client] = None
         self._chunk_embeddings: Dict[str, np.ndarray] = {}
 
@@ -161,20 +166,36 @@ class SpoilerSafeGuardRAGEngine:
                         response_schema=schema,
                     ),
                 )
+                if not response or not response.text:
+                    raise ValueError(f"Model {model_name} returned an empty response payload.")
                 return schema.model_validate_json(response.text)
             except Exception as exc:
                 logger.warning("Model %s failed (%s); trying next if available.", model_name, exc)
                 last_exc = exc
         raise RuntimeError(f"All Gemini models failed: {last_exc}")
 
-    @staticmethod
-    def _looks_like_locked_query(question: str, current_chapter: int) -> bool:
+    def _looks_like_locked_query(self, question: str, current_chapter: int) -> bool:
         q = question.lower()
-        if current_chapter < 3 and re.search(r"\b(chapter\s*3|ch\.?\s*3|chapter\s*iii|final\s+boss|endgame|ending|betray\w*)\b", q):
+        if current_chapter < 3 and re.search(r"\b(chapter\s*3|ch\.?\s*3|chapter\s*iii|act\s*3|act\s*iii|final\s+boss|endgame|ending|betray\w*|double[\s-]*cross\w*)\b", q):
             return True
-        if current_chapter < 2 and re.search(r"\b(chapter\s*2|ch\.?\s*2|chapter\s*ii)\b", q):
+        if current_chapter < 2 and re.search(r"\b(chapter\s*2|ch\.?\s*2|chapter\s*ii|act\s*2|act\s*ii)\b", q):
             return True
-        return False
+
+        unlocked_tags = {
+            t.lower()
+            for c in self.chunks
+            if c.chapter <= current_chapter
+            for t in c.tags
+        }
+        sealed_only_tags = {
+            t.lower()
+            for c in self.chunks
+            if c.chapter > current_chapter
+            for t in c.tags
+            if len(t) >= 4
+        } - unlocked_tags
+
+        return any(tag in q for tag in sealed_only_tags)
 
     def answer_question(
         self,

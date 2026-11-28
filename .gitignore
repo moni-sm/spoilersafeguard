@@ -2,10 +2,12 @@
 .env.*
 !.env.example
 __pycache__/
+*.pyc
 *.py[cod]
 *$py.class
 .venv/
 venv/
+_tmp_skill/
 .pytest_cache/
 data/player_state.json
 .DS_Store

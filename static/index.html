@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpoilerSafeGuard — GTA: Vice Syndicate</title>
-  <link rel="stylesheet" href="/static/styles.css?v=3.9" />
+  <link rel="stylesheet" href="/static/styles.css?v=4.0" />
 </head>
 <body>
   <!-- LOGIN + STORY CONTEXT + OPERATOR IDENTITY SELECTION MODAL -->
@@ -186,39 +186,6 @@
           </ul>
         </div>
 
-        <!-- LIVE 3-STEP SPOILERSAFEGUARD PIPELINE -->
-        <div class="pipeline-strip" id="pipeline-strip" aria-label="Live SpoilerSafeGuard Status">
-          <div class="pipe-step">
-            <span class="pipe-num">1</span>
-            <div>
-              <div class="pipe-title" id="pipe-progress-title">Act 1 · Scene 1/9</div>
-              <div class="pipe-sub">Clear heists to raise clearance</div>
-            </div>
-          </div>
-          <span class="pipe-arrow">→</span>
-          <div class="pipe-step pipe-gate">
-            <span class="pipe-num">2</span>
-            <div>
-              <div class="pipe-title" id="pipe-gate-title">RAG Gate: 9 Unlocked · 13 Sealed</div>
-              <div class="pipe-sub" id="pipe-gate-sub">Only Ch. &le; 1 files enter AI context</div>
-            </div>
-          </div>
-          <span class="pipe-arrow">→</span>
-          <button type="button" class="pipe-step pipe-cta" id="contextual-copilot-btn">
-            <span class="pipe-num">3</span>
-            <div>
-              <div class="pipe-title" id="pipe-cta-title">Ping Fixer-OS ✦</div>
-              <div class="pipe-sub" id="pipe-cta-sub">Get spoiler-safe heist intel</div>
-            </div>
-          </button>
-        </div>
-
-        <!-- GTA OBJECTIVE YELLOW BAR -->
-        <div class="mission-banner">
-          <span class="mission-label">OBJECTIVE:</span>
-          <span id="mission-objective-text">Pass Vance's Patch v2.4 heist setup check at Southport Docks.</span>
-        </div>
-
         <!-- Chapter / Act Progress Stepper (Future Acts Strictly Masked!) -->
         <div class="stepper" id="chapter-stepper">
           <div class="step active" data-chapter="1">
@@ -234,6 +201,29 @@
           <div class="step" data-chapter="3">
             <span class="step-num">III</span>
             <span class="step-label">Chapter III: Locked</span>
+          </div>
+        </div>
+
+        <!-- COMPACT SIDE-BY-SIDE OBJECTIVE + FIXER-OS INTEL SYNC -->
+        <div class="objective-intel-row">
+          <div class="mission-banner">
+            <span class="mission-label">OBJECTIVE:</span>
+            <span id="mission-objective-text">Pass Vance's Patch v2.4 heist setup check at Southport Docks.</span>
+          </div>
+
+          <div class="intel-sync-bar unsynced" id="intel-sync-bar">
+            <div class="intel-sync-left">
+              <span class="intel-dot" id="intel-dot"></span>
+              <div>
+                <strong id="intel-sync-title">Fixer-OS Scan Needed for Act 1</strong>
+                <div class="intel-sync-sub" id="intel-sync-sub">
+                  Enemy jammers (-35% DMG) &amp; Patch v2.4 specs are hidden! Query Wiretap AI or Ammu-Bench on your phone.
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-intel-scan" id="intel-scan-btn">
+              Scan Target 📱
+            </button>
           </div>
         </div>
 
@@ -289,49 +279,37 @@
           </div>
         </div>
 
-        <!-- FIXER-OS INTEL SYNC CALLOUT -->
-        <div class="intel-sync-bar unsynced" id="intel-sync-bar">
-          <div class="intel-sync-left">
-            <span class="intel-dot" id="intel-dot"></span>
-            <div>
-              <strong id="intel-sync-title">Fixer-OS Scan Needed for Act 1</strong>
-              <div class="intel-sync-sub" id="intel-sync-sub">
-                Enemy jammers (-35% DMG) &amp; Patch v2.4 specs are hidden! Query Wiretap AI or Ammu-Bench on your phone.
-              </div>
-            </div>
-          </div>
-          <button type="button" class="btn btn-primary btn-intel-scan" id="intel-scan-btn">
-            Scan Target 📱
-          </button>
-        </div>
-
-        <!-- Heist Scene Artwork + Police Scanner + Floating Combat FX -->
-        <div class="scene-art-wrap" id="scene-art-wrap">
-          <img
-            id="scene-artwork"
-            src="/static/assets/gta_ch1_docks.png"
-            alt="Heist Operation Visual"
-            class="scene-artwork"
-          />
-          <div id="floating-fx-layer" class="floating-fx-layer"></div>
-          <div class="scene-art-overlay">
-            <span id="scene-chapter-tag" class="tag tag-gta">ACT I</span>
-            <span id="scene-type-tag" class="tag tag-amber">HEIST PREP</span>
-          </div>
-          <div id="mission-passed-stamp" class="mission-passed-stamp hidden">
-            MISSION PASSED!<span>RESPECT +</span>
-          </div>
-        </div>
-
         <!-- Active Heist Briefing / Shootout Card -->
         <article class="scene-card" id="scene-card">
-          <div class="scene-title-row">
-            <h3 id="scene-title">Loading heist briefing...</h3>
-            <button type="button" class="btn-ai-micro" id="scene-speak-btn" title="Listen to this scene's briefing aloud">
-              🔊 Listen
-            </button>
+          <div class="scene-hero-split">
+            <!-- Compact Side Scene Artwork + Floating Combat FX -->
+            <div class="scene-art-wrap" id="scene-art-wrap">
+              <img
+                id="scene-artwork"
+                src="/static/assets/gta_ch1_docks.png"
+                alt="Heist Operation Visual"
+                class="scene-artwork"
+              />
+              <div id="floating-fx-layer" class="floating-fx-layer"></div>
+              <div class="scene-art-overlay">
+                <span id="scene-chapter-tag" class="tag tag-gta">ACT I</span>
+                <span id="scene-type-tag" class="tag tag-amber">HEIST PREP</span>
+              </div>
+              <div id="mission-passed-stamp" class="mission-passed-stamp hidden">
+                MISSION PASSED!<span>RESPECT +</span>
+              </div>
+            </div>
+
+            <div class="scene-brief-col">
+              <div class="scene-title-row">
+                <h3 id="scene-title">Loading heist briefing...</h3>
+                <button type="button" class="btn-ai-micro" id="scene-speak-btn" title="Listen to this scene's briefing aloud">
+                  🔊 Listen
+                </button>
+              </div>
+              <p id="scene-body" class="scene-body"></p>
+            </div>
           </div>
-          <p id="scene-body" class="scene-body"></p>
 
           <!-- Boss Shootout Arena (hidden during heist prep scenes) -->
           <div id="boss-combat-panel" class="boss-panel hidden">
@@ -428,13 +406,44 @@
           <div id="scene-choices" class="choices-list"></div>
         </article>
 
-        <!-- Heist Rap Sheet / Wire Log -->
-        <div class="log-box">
-          <h4>Heist Wire Log</h4>
-          <ul id="choices-log" class="log-list">
-            <li class="log-empty">Crew assembled at Southport Neon Docks safehouse.</li>
-          </ul>
-        </div>
+        <!-- Collapsible RAG Gate Telemetry + Heist Wire Log (Keeps Home Screen Zero-Scroll!) -->
+        <details class="telemetry-drawer">
+          <summary>📊 View RAG Gate Telemetry &amp; Heist Wire Log</summary>
+          <div class="telemetry-drawer-body">
+            <div class="pipeline-strip" id="pipeline-strip" aria-label="Live SpoilerSafeGuard Status">
+              <div class="pipe-step">
+                <span class="pipe-num">1</span>
+                <div>
+                  <div class="pipe-title" id="pipe-progress-title">Act 1 · Scene 1/9</div>
+                  <div class="pipe-sub">Clear heists to raise clearance</div>
+                </div>
+              </div>
+              <span class="pipe-arrow">→</span>
+              <div class="pipe-step pipe-gate">
+                <span class="pipe-num">2</span>
+                <div>
+                  <div class="pipe-title" id="pipe-gate-title">RAG Gate: 9 Unlocked · 13 Sealed</div>
+                  <div class="pipe-sub" id="pipe-gate-sub">Only Ch. &le; 1 files enter AI context</div>
+                </div>
+              </div>
+              <span class="pipe-arrow">→</span>
+              <button type="button" class="pipe-step pipe-cta" id="contextual-copilot-btn">
+                <span class="pipe-num">3</span>
+                <div>
+                  <div class="pipe-title" id="pipe-cta-title">Ping Fixer-OS ✦</div>
+                  <div class="pipe-sub" id="pipe-cta-sub">Get spoiler-safe heist intel</div>
+                </div>
+              </button>
+            </div>
+
+            <div class="log-box">
+              <h4>Heist Wire Log</h4>
+              <ul id="choices-log" class="log-list">
+                <li class="log-empty">Crew assembled at Southport Neon Docks safehouse.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
       </section>
     </main>
 
@@ -541,6 +550,6 @@
     </aside>
   </div>
 
-  <script src="/static/app.js?v=3.9"></script>
+  <script src="/static/app.js?v=4.0"></script>
 </body>
 </html>

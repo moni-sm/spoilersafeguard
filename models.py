@@ -28,11 +28,19 @@ class ChatMessage(BaseModel):
 
 class PlayerState(BaseModel):
     player_id: str = "default_adventurer"
+    display_name: str = ""
+    hero_class: str = "rico"
     current_chapter: int = Field(default=1, ge=1, le=3)
     scene_id: str = "ch1_arrival"
     completed_chapters: List[int] = Field(default_factory=list)
     choices_log: List[str] = Field(default_factory=list)
     chat_history: List[ChatMessage] = Field(default_factory=list)
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=40)
+    pin: Optional[str] = Field(default="", max_length=20)
+    hero_class: Optional[str] = Field(default="rico", max_length=20)
 
 
 class ChatRequest(BaseModel):

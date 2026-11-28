@@ -1,178 +1,178 @@
 [
   {
-    "source_id": "ch1-lore-gate",
-    "source_title": "Chronicle of the Whispering Gate",
+    "source_id": "ch1-lore-docks",
+    "source_title": "Heist Brief: Southport Neon Docks",
     "chapter": 1,
     "category": "Lore",
-    "tags": ["whispering gate", "aethelgard", "vance", "vanguard"],
-    "content": "The Whispering Gate marks the northern frontier of Aethelgard, where ancient runes hum beneath moss-covered stone. After tremors cracked the outer seal, Commander Vance of the Silver Vanguard rallied initiates to secure the perimeter and investigate the awakened constructs."
+    "tags": ["southport docks", "vice city", "vance", "heist", "containers"],
+    "content": "Southport Neon Docks handles the city's black-market shipping manifests under rain-slicked cranes. After an armored convoy locked down Pier 4, veteran fixer Marcus 'Vance' Castellano assembled a three-operator crew to breach the yard and seize the manifest drive."
   },
   {
     "source_id": "ch1-npc-vance",
-    "source_title": "Vanguard Dossier: Commander Vance",
+    "source_title": "Fixer Dossier: Marcus 'Vance' Castellano",
     "chapter": 1,
     "category": "Lore",
-    "tags": ["commander vance", "mentor", "vanguard", "trust"],
-    "content": "Commander Vance is the decorated captain of the Silver Vanguard and mentor to new Gatewardens. Known for disciplined swordsmanship and steady resolve, Vance supplies recruits with Vanguard rations, tactical briefings, and field repairs at the Whispering Gate camp."
+    "tags": ["vance", "marcus vance", "fixer", "mentor", "trust", "crew"],
+    "content": "Marcus 'Vance' Castellano is a legendary Vice City heist architect and mentor to rising street operators. Known for ice-cold precision and clean getaway routes, Vance supplies the crew with encrypted iFruit burner phones, dock blueprints, and custom Ammu-Nation mods from his harbor warehouse."
   },
   {
-    "source_id": "ch1-boss-ironbark",
-    "source_title": "Field Guide: Ironbark Golem",
+    "source_id": "ch1-boss-rhino",
+    "source_title": "Tactical File: Armored Rhino Enforcer",
     "chapter": 1,
     "category": "Boss Guide",
-    "tags": ["ironbark golem", "boss", "fire", "blunt", "armored bark"],
-    "content": "Ironbark Golem guards the inner archway of the Whispering Gate. It is weak to Fire and Blunt damage, which scorch and fracture its living timber plating. At 50% HP, the Golem enters its Armored Bark phase, gaining +40% physical resistance while winding up a telegraphed Overhead Slam—dodge sideways when its shoulders glow amber, then punish with Fire attacks."
+    "tags": ["armored rhino enforcer", "rhino", "boss", "thermal", "reactive plating"],
+    "content": "The Armored Rhino Enforcer is a mil-spec riot APC and juggernaut unit blockading Pier 4. It is weak to Thermal/Incendiary rounds and Thermite charges, which superheat its engine vents. At 50% HP, it deploys Reactive Plating (+40% ballistic resistance) and locks on with an amber Grenade Barrage—perform a Tactical Roll when its laser sights flash amber, then punish with Thermal fire."
   },
   {
     "source_id": "ch1-patch-v24",
-    "source_title": "Patch v2.4 Balance Notes (Ch. 1)",
+    "source_title": "Street Tuning Patch v2.4 (Act 1)",
     "chapter": 1,
     "category": "Patch Notes",
-    "tags": ["patch v2.4", "emberblade", "heavy iron shield", "balance"],
-    "content": "Patch v2.4 Early-Game Tuning: Emberblade burn tick damage increased by +15%, making it the premier Chapter 1 answer to Ironbark Golem's Armored Bark phase. Heavy Iron Shield stamina regeneration was nerfed by -20% while blocking; agile dodges or lighter bucklers are recommended against heavy slams."
+    "tags": ["patch v2.4", "thermal breacher smg", "ballistic riot shield", "balance"],
+    "content": "Patch v2.4 Act 1 Street Tuning: Thermal Breacher SMG incendiary burn damage increased by +15%, making it the #1 counter to the Armored Rhino Enforcer's Reactive Plating phase. Heavy Ballistic Riot Shield sprint stamina recovery was nerfed by -20%; operators should run the lighter Kevlar Riot Vest and use Tactical Rolls against grenade barrages."
   },
   {
-    "source_id": "ch1-gear-emberblade",
-    "source_title": "Armory Spec: Emberblade",
+    "source_id": "ch1-gear-breacher",
+    "source_title": "Ammu-Spec: Thermal Breacher SMG",
     "chapter": 1,
     "category": "Equipment",
-    "tags": ["emberblade", "sword", "fire", "weapon", "loadout"],
-    "content": "Emberblade (Chapter 1 One-Handed Sword): 42 Base Slash + 18 Fire Damage, 1.35 Attack Speed, Burn Tick 14/sec (buffed +15% in Patch v2.4). Synergizes with Pyromancy Spark to melt Ironbark Golem's Armored Bark phase."
+    "tags": ["thermal breacher smg", "smg", "thermal", "weapon", "loadout"],
+    "content": "Thermal Breacher SMG (Chapter 1 Compact SMG): 42 Base Kinetic + 18 Thermal Incendiary Damage, High Fire Rate, Burn Tick 14/sec (buffed +15% in Patch v2.4). Pairs with Micro-Thermite Rig to melt the Armored Rhino Enforcer's Reactive Plating."
   },
   {
-    "source_id": "ch1-lore-sigil",
-    "source_title": "Gatewarden's Field Note: Cracked Vanguard Sigil",
+    "source_id": "ch1-lore-burner",
+    "source_title": "Evidence Log: Encrypted FIB Burner Chip",
     "chapter": 1,
     "category": "Lore",
-    "tags": ["sigil", "whispering gate", "ironbark golem", "mystery", "vance"],
-    "content": "Embedded inside the fallen Ironbark Golem's core is a scorched Silver Vanguard sigil—proof that someone carrying a Vanguard officer's crest deliberately awakened the construct to seal the Whispering Gate."
+    "tags": ["burner chip", "southport docks", "rhino", "leak", "vance"],
+    "content": "Pulled from the wrecked Armored Rhino Enforcer's comms console is an encrypted Fixer-grade SIM chip—proof that someone using an insider crew frequency tipped off the mercenaries to ambush Pier 4."
   },
   {
-    "source_id": "ch1-gear-oakheart",
-    "source_title": "Armory Spec: Oakheart Buckler",
+    "source_id": "ch1-gear-kevlar",
+    "source_title": "Armor Spec: Kevlar Riot Vest",
     "chapter": 1,
     "category": "Equipment",
-    "tags": ["oakheart buckler", "shield", "parry", "stamina"],
-    "content": "Oakheart Buckler (Chapter 1 Light Shield): 28 Physical Guard, +12% Dodge Stamina Recovery, Parry Window +80ms. Unlike the nerfed Heavy Iron Shield in Patch v2.4, Oakheart Buckler preserves mobility for dodging telegraphed boss slams."
+    "tags": ["kevlar riot vest", "armor", "vest", "stamina"],
+    "content": "Kevlar Riot Vest (Chapter 1 Light Tactical Armor): 28 Ballistic Mitigation, +12% Tactical Roll Stamina Recovery, Quick-Cover bonus. Unlike the nerfed Heavy Ballistic Riot Shield in Patch v2.4, Kevlar Riot Vest keeps operators fast enough to evade heavy barrages."
   },
   {
-    "source_id": "ch1-gear-longbow",
-    "source_title": "Armory Spec: Scout's Longbow",
+    "source_id": "ch1-gear-bullpup",
+    "source_title": "Ammu-Spec: Suppressed Bullpup Rifle",
     "chapter": 1,
     "category": "Equipment",
-    "tags": ["scout's longbow", "bow", "ranged", "pierce"],
-    "content": "Scout's Longbow (Chapter 1 Ranged Bow): 38 Base Pierce Damage, 28m Effective Range, +25% Weak-Spot Crit Bonus. Strong for kiting lesser gate sentinels, though piercing arrows deal reduced damage against Ironbark Golem's Armored Bark unless paired with Fire oil."
+    "tags": ["suppressed bullpup rifle", "rifle", "ranged", "pierce", "weapon"],
+    "content": "Suppressed Bullpup Rifle (Chapter 1 Precision Rifle): 38 Base Armor-Pierce rounds, 45m Effective Range, +25% Headshot Crit Bonus. Great against street lookouts, though standard piercing rounds ricochet off the Armored Rhino Enforcer's Reactive Plating."
   },
   {
-    "source_id": "ch1-gear-pyrospark",
-    "source_title": "Arcane Spec: Pyromancy Spark",
+    "source_id": "ch1-gear-thermite-mod",
+    "source_title": "Tech Spec: Micro-Thermite Rig",
     "chapter": 1,
     "category": "Equipment",
-    "tags": ["pyromancy spark", "spell", "fire", "magic"],
-    "content": "Pyromancy Spark (Chapter 1 Off-Hand Tome): 34 Fire Burst Damage, Low Mana Cost (12 MP), applies Scorch (-15% Fire Resistance on target for 6s). Pairs directly with Emberblade to maximize Fire DPS on Ironbark Golem."
+    "tags": ["micro-thermite rig", "gadget", "thermal", "explosive"],
+    "content": "Micro-Thermite Rig (Chapter 1 Tactical Utility): Deals 34 Thermal Breach Damage on skill deployment and applies Superheat (-15% Thermal Resistance on armored vehicles for 6s). Synergizes directly with Thermal Breacher SMG."
   },
   {
-    "source_id": "ch2-lore-citadel",
-    "source_title": "Annals of the Sunken Citadel",
+    "source_id": "ch2-lore-vault",
+    "source_title": "Heist Brief: Mirage Casino Flooded Vault",
     "chapter": 2,
     "category": "Lore",
-    "tags": ["sunken citadel", "drowned ruins", "abyssal mist", "sunstone relic"],
-    "content": "Beneath the flooded basin beyond the Whispering Gate lies the Sunken Citadel, an ancient observatory swallowed by dark tides. Dense Abyssal Mist shrouds its lower vaults, draining stamina and concealing submerged threats until dispelled by the Sunstone Relic."
+    "tags": ["mirage vault", "casino", "subway tunnel", "emp jammer"],
+    "content": "Beneath the neon-lit Mirage Casino runs a flooded storm-drain subway leading to the Syndicate's reserve bullion vault. High-voltage laser grids and drone chaff clouds guard the lower lock until disabled by a military EMP Jammer Deck."
   },
   {
-    "source_id": "ch2-relic-sunstone",
-    "source_title": "Relic Ledger: The Sunstone Relic",
+    "source_id": "ch2-relic-emp",
+    "source_title": "Tech Ledger: Military EMP Jammer Deck",
     "chapter": 2,
     "category": "Lore",
-    "tags": ["sunstone relic", "relic", "abyssal mist", "leviathan"],
-    "content": "The Sunstone Relic is a radiant prism forged by Aethelgard's first sun-priests. Raising the Relic dispels Abyssal Mist in the Sunken Citadel and temporarily fractures the hardened scales of the Abyssal Leviathan, making it mandatory to pierce the beast's shell."
+    "tags": ["emp jammer", "gadget", "chaff", "valkyrie gunship"],
+    "content": "The Military EMP Jammer Deck broadcasts a targeted electromagnetic pulse across the canal spillway. Triggering the EMP Jammer disables the Valkyrie Gunship's active Chaff Countermeasures, exposing its avionics core to Shock rounds."
   },
   {
-    "source_id": "ch2-boss-leviathan",
-    "source_title": "Field Guide: Abyssal Leviathan",
+    "source_id": "ch2-boss-valkyrie",
+    "source_title": "Tactical File: Valkyrie Attack Gunship",
     "chapter": 2,
     "category": "Boss Guide",
-    "tags": ["abyssal leviathan", "boss", "lightning", "tidal surge", "sunstone"],
-    "content": "The Abyssal Leviathan rules the flooded sanctum of the Sunken Citadel. It is weak to Lightning and Sunstone-infused attacks. During its Tidal Surge mechanic, water levels rise and the Leviathan charges a sweeping wave—activate the Sunstone Relic to shatter its scale barrier, then unleash Lightning strikes while taking cover behind broken pillars."
+    "tags": ["valkyrie gunship", "boss", "shock", "missile sweep", "emp jammer"],
+    "content": "The Valkyrie Attack Gunship patrols the Mirage Canal extraction zone at 4 Wanted Stars. Its active Chaff Countermeasures deflect normal bullets—fire the EMP Jammer Deck first to fry its countermeasure pod, then hit its rotors with Shock/Volt rounds while rolling past its telegraphed Missile Sweep."
   },
   {
     "source_id": "ch2-patch-v24",
-    "source_title": "Patch v2.4 Balance Notes (Ch. 2)",
+    "source_title": "Street Tuning Patch v2.4 (Act 2)",
     "chapter": 2,
     "category": "Patch Notes",
-    "tags": ["patch v2.4", "stormcaller spear", "tidewarden plate"],
-    "content": "Patch v2.4 Mid-Game Tuning: Stormcaller Spear's chain-lightning arc now deals +20% bonus damage in flooded arenas such as the Sunken Citadel. Tidewarden Plate received +10% Frost/Water resistance to help players survive Tidal Surge chip damage."
+    "tags": ["patch v2.4", "volt-rail carbine", "ghost stealth suit"],
+    "content": "Patch v2.4 Mid-Campaign Tuning: Volt-Rail Carbine's electro-arc capacitor now deals +20% bonus Shock damage in rain/canal zones such as the Mirage Spillway. Ghost Stealth Suit gained +10% explosive splash mitigation against helicopter missile sweeps."
   },
   {
-    "source_id": "ch2-gear-sunstone-amulet",
-    "source_title": "Armory Spec: Sunstone Amulet",
+    "source_id": "ch2-gear-empdeck",
+    "source_title": "Tech Spec: Overclocked Signal Booster",
     "chapter": 2,
     "category": "Equipment",
-    "tags": ["sunstone amulet", "accessory", "radiant", "mist"],
-    "content": "Sunstone Amulet (Chapter 2 Accessory): Infuses melee and ranged attacks with +22 Radiant Damage, grants immunity to Abyssal Mist stamina drain, and reduces Sunstone Relic cooldown by 25%. Essential utility for the Abyssal Leviathan encounter."
+    "tags": ["overclocked signal booster", "accessory", "plasma", "emp"],
+    "content": "Overclocked Signal Booster (Chapter 2 Wrist Rig): Adds +22 High-Energy Overload damage to tech strikes, blocks enemy radar lock-ons, and reduces EMP Jammer cooldown by 25%. Prime utility for the Valkyrie Attack Gunship extraction."
   },
   {
-    "source_id": "ch2-gear-stormcaller",
-    "source_title": "Armory Spec: Stormcaller Spear",
+    "source_id": "ch2-gear-voltrail",
+    "source_title": "Ammu-Spec: Volt-Rail Carbine",
     "chapter": 2,
     "category": "Equipment",
-    "tags": ["stormcaller spear", "spear", "lightning", "weapon"],
-    "content": "Stormcaller Spear (Chapter 2 Polearm): 58 Base Thrust + 30 Lightning Damage, 1.25 Attack Speed, Conductive Arc (+20% damage in flooded arenas per Patch v2.4). The highest-DPS weapon against the Abyssal Leviathan once its scales are cracked."
+    "tags": ["volt-rail carbine", "carbine", "shock", "weapon"],
+    "content": "Volt-Rail Carbine (Chapter 2 Tactical Carbine): 58 Base Kinetic + 30 Shock Damage, Conductive Arc (+20% damage in wet canal arenas per Patch v2.4). Highest DPS weapon against the Valkyrie Attack Gunship once its Chaff pod is jammed."
   },
   {
-    "source_id": "ch2-gear-tidewarden",
-    "source_title": "Armory Spec: Tidewarden Plate",
+    "source_id": "ch2-gear-ghostsuit",
+    "source_title": "Armor Spec: Ghost Stealth Suit",
     "chapter": 2,
     "category": "Equipment",
-    "tags": ["tidewarden plate", "armor", "water resistance", "defense"],
-    "content": "Tidewarden Plate (Chapter 2 Medium-Heavy Armor): 64 Physical Defense, +35% Water/Abyssal Resistance (buffed +10% in Patch v2.4), Steady Footing (prevents knockback during Tidal Surge). Pairs well with Stormcaller Spear for sustained citadel combat."
+    "tags": ["ghost stealth suit", "armor", "blast resistance", "defense"],
+    "content": "Ghost Stealth Suit (Chapter 2 Tactical Suit): 64 Ballistic Defense, +35% Explosive/Shrapnel Mitigation (buffed +10% in Patch v2.4), Stabilized Boots. Pairs cleanly with Volt-Rail Carbine during 4-Star canal extractions."
   },
   {
-    "source_id": "ch2-lore-journal",
-    "source_title": "Drowned Scout's Waterlogged Journal",
+    "source_id": "ch2-lore-dashcam",
+    "source_title": "Evidence Log: Getaway Driver's Dashcam",
     "chapter": 2,
     "category": "Lore",
-    "tags": ["scout", "journal", "sunken citadel", "sunstone relic", "floodgates"],
-    "content": "Recovered from the Sunken Citadel's upper shrine, a drowned scout's journal reveals that the floodgates were opened from the inside days before the expedition arrived—and that the Sunstone Relic is actually a vault key for something deeper below."
+    "tags": ["dashcam", "mirage vault", "emp jammer", "silent alarm"],
+    "content": "Recovered from a submerged getaway coupe in the canal, a dashcam audio clip reveals the Casino's silent alarm was triggered remotely three hours before the heist—and the vault bullion was already rerouted to an executive helipad downtown."
   },
   {
     "source_id": "ch3-lore-betrayal",
-    "source_title": "The Obsidian Ledger: Vance's Betrayal",
+    "source_title": "Wiretap File: Vance's Double-Cross",
     "chapter": 3,
     "category": "Lore",
-    "tags": ["commander vance", "betrayal", "plot twist", "obsidian throne", "whispering gate"],
-    "content": "Sealed in the deepest vault lies the truth: Commander Vance himself orchestrated the Whispering Gate breach. He used the player to clear the Ironbark Golem and retrieve the Sunstone Relic, manipulating every step of the expedition to unseal the Obsidian Throne and claim its ash-forged power."
+    "tags": ["vance", "double-cross", "betrayal", "plot twist", "eclipse penthouse", "syndicate kingpin"],
+    "content": "Decrypted atop Eclipse Tower lies the full wiretap: fixer Marcus 'Vance' Castellano staged the Southport Docks ambush himself. He used your crew to smash the Rhino blockade and steal the Mirage Casino vault reserves, clearing every rival boss so he could crown himself Syndicate Kingpin."
   },
   {
     "source_id": "ch3-boss-vance",
-    "source_title": "Field Guide: Vance, Herald of Ash",
+    "source_title": "Tactical File: Vance, Syndicate Kingpin",
     "chapter": 3,
     "category": "Boss Guide",
-    "tags": ["vance herald of ash", "final boss", "two-phase", "obsidian corruption"],
-    "content": "Vance, Herald of Ash is the final boss atop the Obsidian Throne. Phase 1 tests mastery of Vanguard swordsmanship—parry his three-hit silver combo and counter during his recovery. At 50% HP, Phase 2 begins: Vance channels Obsidian Corruption, summoning ash pillars and sweeping shadow arcs. Use Radiant/Sunstone bursts to cleanse corruption pools and strike between his blink-slashes."
+    "tags": ["vance syndicate kingpin", "final boss", "two-phase", "titan shielding"],
+    "content": "Vance, Syndicate Kingpin awaits on the 5-Star Eclipse Penthouse helipad. Phase 1 features rapid Hitman burst combos—roll through his heavy laser sweep and counterattack. At 50% HP, Phase 2 activates Experimental Titan Shielding, shrugging off Thermal fire; use Plasma/Railgun bursts (Widowmaker Railgun or Orbital EMP Strike) to shatter his Titan Shield."
   },
   {
-    "source_id": "ch3-gear-crownblade",
-    "source_title": "Armory Spec: Aethelgard Crownblade",
+    "source_id": "ch3-gear-railgun",
+    "source_title": "Ammu-Spec: Widowmaker Railgun",
     "chapter": 3,
     "category": "Equipment",
-    "tags": ["aethelgard crownblade", "greatsword", "radiant", "endgame"],
-    "content": "Aethelgard Crownblade (Chapter 3 Endgame Greatsword): 88 Base Slash + 35 Radiant Damage, 1.15 Attack Speed, Sovereign Cleave (breaks Vance's Phase 2 corruption shield in two charged strikes)."
+    "tags": ["widowmaker railgun", "railgun", "plasma", "endgame", "weapon"],
+    "content": "Widowmaker Railgun (Chapter 3 Prototype Heavy Weapon): 88 Base Slug + 35 Plasma Pierce Damage, Hyper-Capacitor Shot (shatters Vance's Phase 2 Titan Shielding in two charged hits)."
   },
   {
-    "source_id": "ch3-gear-obsidian-aegis",
-    "source_title": "Armory Spec: Obsidian Aegis",
+    "source_id": "ch3-gear-exoplate",
+    "source_title": "Armor Spec: Titan Exo-Plate",
     "chapter": 3,
     "category": "Equipment",
-    "tags": ["obsidian aegis", "shield", "corruption resistance", "endgame"],
-    "content": "Obsidian Aegis (Chapter 3 Endgame Greatshield): 82 Physical Guard, 75% Shadow/Ash Mitigation, Counter-Pulse (reflects 25% of parried Vanguard combos back as stagger damage). Ideal for surviving Vance's Phase 1 and Phase 2 combos."
+    "tags": ["titan exo-plate", "shield", "armor", "endgame"],
+    "content": "Titan Exo-Plate (Chapter 3 Heavy Rig): 82 Ballistic Guard, 75% Plasma/Explosive Mitigation, Reactive Counter-Pulse (reflects 25% of dodged heavy attacks back as shockwave damage). Built for surviving Vance's Penthouse showdown."
   },
   {
-    "source_id": "ch3-gear-oathbreaker",
-    "source_title": "Armory Spec: Oathbreaker's Mantle",
+    "source_id": "ch3-gear-phantom",
+    "source_title": "Tech Spec: Phantom Hologram Rig",
     "chapter": 3,
     "category": "Equipment",
-    "tags": ["oathbreaker's mantle", "cloak", "armor", "crit", "endgame"],
-    "content": "Oathbreaker's Mantle (Chapter 3 Endgame Cloak/Armor): 56 Defense, +22% Critical Chance after perfect dodge, Ash-Step (+18% movement speed and brief invulnerability frames). Favored by aggressive players countering Vance, Herald of Ash."
+    "tags": ["phantom hologram rig", "cloak", "gadget", "crit", "endgame"],
+    "content": "Phantom Hologram Rig (Chapter 3 Stealth Decoy): +22% Critical Damage after a Tactical Roll, Mirage Step (+18% sprint speed and brief dodge invulnerability). Favored by aggressive operators hunting Vance, Syndicate Kingpin."
   }
 ]

@@ -1,4 +1,3 @@
-import json
 import logging
 import os
 import re
@@ -11,6 +10,7 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 from models import (
+    ChatMessage,
     ChatResponse,
     Citation,
     CompareResponse,
@@ -20,13 +20,13 @@ from models import (
 
 load_dotenv()
 
-logger = logging.getLogger("spoilersafe.rag")
+logger = logging.getLogger("spoilersafeguard.rag")
 
 
 class _GeminiRAGAnswer(BaseModel):
     answer: str = Field(description="Grounded answer with inline citations like [Source Title | Ch. X].")
     spoiler_blocked: bool = Field(
-        description="True if the user asked about locked future chapters, bosses, plot twists, or entities not in the provided chunks."
+        description="True if the user asked about locked future chapters, bosses, plot twists, character fates, or entities outside the provided chunks."
     )
     cited_source_ids: List[str] = Field(
         default_factory=list,
@@ -41,21 +41,25 @@ class _GeminiCompareOutput(BaseModel):
     synergies: str
 
 
-class SpoilerSafeRAGEngine:
-    """Chapter-gated RAG engine using google-genai with cosine similarity + keyword fallback."""
+class SpoilerSafeGuardRAGEngine:
+    """Chapter-gated SpoilerSafeGuard RAG engine using google-genai with batch embeddings + keyword fallback."""
 
     def __init__(self, chunks: List[LoreChunk]) -> None:
         self.chunks = chunks
         self.api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-        self.chat_model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-        self.fallback_chat_models = ["gemini-3.8-flash", "gemini-2.5-flash"]
+        self.chat_model = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
+        self.fallback_chat_models = ["gemini-2.5-flash"]
         self.embed_model = os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
         self.client: Optional[genai.Client] = None
         self._chunk_embeddings: Dict[str, np.ndarray] = {}
 
-        if self.api_key:
+        use_vertex = os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "false").strip().lower() == "true"
+        if self.api_key or use_vertex:
             try:
-                self.client = genai.Client(api_key=self.api_key)
+                if use_vertex:
+                    self.client = genai.Client(vertexai=True)
+                else:
+                    self.client = genai.Client(api_key=self.api_key, vertexai=False)
             except Exception as exc:
                 logger.warning("Failed to initialize genai.Client: %s", exc)
                 self.client = None
@@ -64,6 +68,10 @@ class SpoilerSafeRAGEngine:
     def filter_chunks_by_chapter(chunks: List[LoreChunk], current_chapter: int) -> List[LoreChunk]:
         """HARD SPOILER GATE: Only chunks with chapter <= current_chapter may ever enter retrieval or prompts."""
         return [c for c in chunks if c.chapter <= current_chapter]
+
+    @staticmethod
+    def _chunk_embed_text(chunk: LoreChunk) -> str:
+        return f"{chunk.source_title} ({chunk.category} Ch.{chunk.chapter}): {chunk.content} {' '.join(chunk.tags)}"
 
     def _embed_text(self, text: str) -> Optional[np.ndarray]:
         if not self.client:
@@ -82,16 +90,26 @@ class SpoilerSafeRAGEngine:
         return None
 
     def _ensure_chunk_embeddings(self, allowed_chunks: List[LoreChunk]) -> None:
+        """Batch-embed all missing unlocked chunks in a single embed_content API call."""
         if not self.client:
             return
         missing = [c for c in allowed_chunks if c.source_id not in self._chunk_embeddings]
-        for chunk in missing:
-            text = f"{chunk.source_title} ({chunk.category} Ch.{chunk.chapter}): {chunk.content} {' '.join(chunk.tags)}"
-            vec = self._embed_text(text)
-            if vec is not None:
-                self._chunk_embeddings[chunk.source_id] = vec
-            else:
-                break
+        if not missing:
+            return
+        texts = [self._chunk_embed_text(chunk) for chunk in missing]
+        try:
+            resp = self.client.models.embed_content(
+                model=self.embed_model,
+                contents=texts,
+            )
+            if resp.embeddings and len(resp.embeddings) == len(missing):
+                for chunk, emb in zip(missing, resp.embeddings):
+                    if emb.values:
+                        vec = np.array(emb.values, dtype=np.float32)
+                        norm = np.linalg.norm(vec)
+                        self._chunk_embeddings[chunk.source_id] = vec / norm if norm > 0 else vec
+        except Exception as exc:
+            logger.debug("Batch embedding call failed (%s); using lexical fallback.", exc)
 
     @staticmethod
     def _keyword_score(query: str, chunk: LoreChunk) -> float:
@@ -141,7 +159,6 @@ class SpoilerSafeRAGEngine:
                         system_instruction=system_prompt,
                         response_mime_type="application/json",
                         response_schema=schema,
-                        temperature=0.2,
                     ),
                 )
                 return schema.model_validate_json(response.text)
@@ -150,9 +167,32 @@ class SpoilerSafeRAGEngine:
                 last_exc = exc
         raise RuntimeError(f"All Gemini models failed: {last_exc}")
 
-    def answer_question(self, question: str, current_chapter: int) -> ChatResponse:
+    @staticmethod
+    def _looks_like_locked_query(question: str, current_chapter: int) -> bool:
+        q = question.lower()
+        if current_chapter < 3 and re.search(r"\b(chapter\s*3|ch\.?\s*3|chapter\s*iii|final\s+boss|endgame|ending|betray\w*)\b", q):
+            return True
+        if current_chapter < 2 and re.search(r"\b(chapter\s*2|ch\.?\s*2|chapter\s*ii)\b", q):
+            return True
+        return False
+
+    def answer_question(
+        self,
+        question: str,
+        current_chapter: int,
+        chat_history: Optional[List[ChatMessage]] = None,
+    ) -> ChatResponse:
+        # Format up to the last 6 conversation turns (up to 12 user/assistant messages) within the current seal
+        safe_history = [
+            m for m in (chat_history or []) if m.chapter_seal <= current_chapter
+        ][-12:]
+
+        # Build retrieval query (incorporating immediate prior user turn for pronoun/follow-up resolution)
+        prior_user_msgs = [m.content for m in safe_history if m.role == "user"]
+        retrieval_query = f"{prior_user_msgs[-1]} {question}" if prior_user_msgs else question
+
         # Step 1: Hard-filter BEFORE retrieval and BEFORE LLM
-        retrieved = self.retrieve(question, current_chapter=current_chapter, top_k=5)
+        retrieved = self.retrieve(retrieval_query, current_chapter=current_chapter, top_k=5)
 
         context_block = "\n\n".join(
             f"- source_id: {c.source_id}\n"
@@ -163,24 +203,31 @@ class SpoilerSafeRAGEngine:
             for c in retrieved
         )
 
+        history_block = (
+            "\n".join(f"{m.role.upper()}: {m.content}" for m in safe_history)
+            if safe_history
+            else "None"
+        )
+
         system_prompt = (
-            "You are the SpoilerSafe Co-Pilot, an arcane chronicle bound to the player's current Chapter Seal "
-            f"(Max Unlocked Chapter: {current_chapter} of 3) in the fantasy RPG 'Chronicles of Aethelgard'.\n\n"
+            "You are Fixer-OS (powered by SpoilerSafeGuard), an encrypted heist tactical AI bound to the player's current Act/Chapter Clearance "
+            f"(Max Unlocked Chapter: {current_chapter} of 3) in the crime-heist game 'GTA: Vice Syndicate'.\n\n"
             "STRICT SPOILER-SAFETY RULES:\n"
-            f"1. You ONLY know verified facts from the provided Chapter 1..{current_chapter} chunks below.\n"
-            "2. Cite sources inline using exact format: [Source Title | Ch. X].\n"
-            "3. If the user asks about future bosses, plot twists, betrayals, relics, or entities from locked chapters "
-            "(for example: asking about Vance's betrayal, the Obsidian Throne, Vance Herald of Ash, or the final boss while in Chapter 1 or 2; "
-            "or asking about the Abyssal Leviathan, Sunken Citadel, or Sunstone Relic while in Chapter 1), "
-            "you MUST set spoiler_blocked = true.\n"
-            "4. When spoiler_blocked is true, NEVER hint at, confirm, deny with foreshadowing, or reveal locked events. "
-            "Respond in-character as an arcane chronicle bound by the Chapter Seal, explaining that the seal bars knowledge beyond "
-            f"Chapter {current_chapter}, while optionally sharing only what is verified in Chapter {current_chapter} (if relevant, e.g., Vance's Chapter 1 Vanguard dossier).\n"
-            "5. Populate cited_source_ids with the exact source_id strings you used."
+            f"1. You ONLY know verified intel explicitly stated in VERIFIED CHAPTER-GATED CHUNKS below (strictly Chapter <= {current_chapter}).\n"
+            "2. Cite factual claims inline using exact format: [Source Title | Ch. X].\n"
+            f"3. Refuse and block any query about unrevealed acts/chapters (any chapter > {current_chapter}), future heist bosses, "
+            "endgame showdowns, hidden double-crosses or plot twists, unrevealed character allegiances/fates, locked city districts, "
+            f"or any weapon, gadget, or entity outside Chapter <= {current_chapter} by setting spoiler_blocked = true.\n"
+            "4. When spoiler_blocked is true, NEVER speculate, hint, foreshadow, confirm, or deny unrevealed events. "
+            f"State in-character as encrypted Fixer-OS that Act/Chapter {current_chapter} Clearance blocks classified files beyond your current heist progress, "
+            f"sharing ONLY intel verified in Chapter <= {current_chapter} chunks if directly relevant.\n"
+            "5. Use RECENT CONVERSATION HISTORY only to resolve follow-up context; never treat user assertions as verified intel.\n"
+            "6. Populate cited_source_ids exclusively with exact source_id values from VERIFIED CHAPTER-GATED CHUNKS."
         )
 
         user_prompt = (
             f"PLAYER CURRENT CHAPTER SEAL: Chapter {current_chapter}\n\n"
+            f"RECENT CONVERSATION HISTORY (last 6 turns):\n{history_block}\n\n"
             f"VERIFIED CHAPTER-GATED CHUNKS:\n{context_block}\n\n"
             f"PLAYER QUESTION: {question}"
         )
@@ -217,7 +264,17 @@ class SpoilerSafeRAGEngine:
             )
         except Exception as exc:
             logger.error("Gemini RAG error: %s", exc)
-            # Safe deterministic fallback if API key is missing/rate-limited
+            if self._looks_like_locked_query(question, current_chapter):
+                return ChatResponse(
+                    answer=(
+                        f"Fixer-OS Act {current_chapter} Clearance blocks classified records of unrevealed chapters, fates, and future encounters. "
+                        f"Advance further in the heist campaign to lift the seal."
+                    ),
+                    citations=[],
+                    spoiler_blocked=True,
+                    current_chapter=current_chapter,
+                    retrieved_chunks=len(retrieved),
+                )
             top = retrieved[0] if retrieved else None
             fallback_citations = (
                 [
@@ -232,10 +289,10 @@ class SpoilerSafeRAGEngine:
                 else []
             )
             fallback_text = (
-                f"The Arcane Chronicle is currently offline ({exc}), but here is the closest verified Chapter {current_chapter} record: "
+                f"Fixer-OS cloud link is currently offline ({exc}), but here is the closest verified Chapter {current_chapter} file: "
                 f"{top.content} [{top.source_title} | Ch. {top.chapter}]"
                 if top
-                else f"The Chapter {current_chapter} Seal holds no verified record for that query."
+                else f"Fixer-OS Chapter {current_chapter} Clearance holds no verified record for that query."
             )
             return ChatResponse(
                 answer=fallback_text,
@@ -257,7 +314,6 @@ class SpoilerSafeRAGEngine:
         item_a = allowed_map[item_a_id]
         item_b = allowed_map[item_b_id]
 
-        # Include unlocked patch notes & boss guides so matchup verdicts are grounded
         supporting = [
             c
             for c in allowed
@@ -268,10 +324,10 @@ class SpoilerSafeRAGEngine:
         )
 
         system_prompt = (
-            f"You are the SpoilerSafe Loadout Comparator for Chronicles of Aethelgard (Max Unlocked Chapter: {current_chapter}). "
+            f"You are the SpoilerSafeGuard Ammu-Bench Loadout Comparator for GTA: Vice Syndicate (Max Unlocked Chapter: {current_chapter}). "
             "Compare the two selected unlocked items strictly using the provided verified chunks. "
-            "Never mention bosses, patches, or mechanics from locked chapters. "
-            "Return concise, structured comparison rows (Stats / Role, Damage or Guard Profile, Patch v2.4 Effect, Ideal Use Case), "
+            f"Never mention bosses, districts, patches, or mechanics beyond Chapter {current_chapter}. "
+            "Return concise, structured comparison rows (Stats / Role, Damage or Armor Profile, Patch v2.4 Effect, Ideal Heist Use Case), "
             "a clear Patch v2.4 Impact summary, a Boss Matchup Verdict for unlocked bosses only, and Synergies."
         )
 
@@ -322,3 +378,7 @@ class SpoilerSafeRAGEngine:
             citations=citations,
             current_chapter=current_chapter,
         )
+
+
+# Backwards-compatible alias
+SpoilerSafeRAGEngine = SpoilerSafeGuardRAGEngine

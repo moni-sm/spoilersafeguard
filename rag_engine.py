@@ -27,9 +27,20 @@ SUPPORTED_GEMINI_4_MODELS = ("gemini-4-hydrogen", "gemini-4-neon")
 FALLBACK_CHAT_MODELS = ["gemini-2.5-flash"]
 DEFAULT_GEMINI_EMBEDDING_MODEL = "gemini-embedding-001"
 
+META_CHATTER_PATTERN = re.compile(
+    r"(```|outside\s+json|valid\s+json|json\s+format|json\s+schema|let'?s\s+fix\s+that|"
+    r"wait\s*[,—:-]?\s*no\b|must\s+not\s+include|cited_source_ids|response_schema|system_instruction)",
+    re.IGNORECASE,
+)
+
 
 class _GeminiRAGAnswer(BaseModel):
-    answer: str = Field(description="Grounded answer with inline citations like [Source Title | Ch. X].")
+    answer: str = Field(
+        description=(
+            "Final in-character Fixer-OS tactical reply for the player with inline citations like [Source Title | Ch. X]. "
+            "Plain prose only—never include internal reasoning, self-corrections, JSON talk, or markdown code fences."
+        )
+    )
     spoiler_blocked: bool = Field(
         description="True if the user asked about locked future chapters, bosses, plot twists, character fates, or entities outside the provided chunks."
     )
@@ -149,6 +160,41 @@ class SpoilerSafeGuardRAGEngine:
         scored.sort(key=lambda pair: pair[0], reverse=True)
         return [chunk for _, chunk in scored[:top_k]]
 
+    @staticmethod
+    def clean_output_text(text: str) -> str:
+        cleaned = re.sub(r"^```(?:json|text|markdown)?\s*", "", (text or "").strip(), flags=re.IGNORECASE)
+        cleaned = re.sub(r"\s*```+$", "", cleaned).strip()
+        return cleaned
+
+    @classmethod
+    def is_corrupted_meta_text(cls, text: str) -> bool:
+        if not text or not text.strip():
+            return True
+        if META_CHATTER_PATTERN.search(text):
+            return True
+        cleaned = cls.clean_output_text(text)
+        return len(cleaned) < 8
+
+    @staticmethod
+    def _extract_non_thought_json_text(response) -> str:
+        cands = getattr(response, "candidates", None)
+        if cands and getattr(cands[0], "content", None) and getattr(cands[0].content, "parts", None):
+            non_thought_parts = [
+                p.text
+                for p in cands[0].content.parts
+                if getattr(p, "text", None) and not getattr(p, "thought", False)
+            ]
+            if non_thought_parts:
+                raw = "".join(non_thought_parts).strip()
+            else:
+                raw = (getattr(response, "text", None) or "").strip()
+        else:
+            raw = (getattr(response, "text", None) or "").strip()
+
+        raw = re.sub(r"^```(?:json)?\s*", "", raw, flags=re.IGNORECASE)
+        raw = re.sub(r"\s*```+$", "", raw).strip()
+        return raw
+
     def _generate_structured(self, system_prompt: str, user_prompt: str, schema: type[BaseModel]):
         if not self.client:
             raise RuntimeError("Gemini API key is not configured.")
@@ -156,22 +202,38 @@ class SpoilerSafeGuardRAGEngine:
         models_to_try = [self.chat_model] + [m for m in self.fallback_chat_models if m != self.chat_model]
         last_exc: Optional[Exception] = None
         for model_name in models_to_try:
-            try:
-                response = self.client.models.generate_content(
-                    model=model_name,
-                    contents=user_prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=system_prompt,
-                        response_mime_type="application/json",
-                        response_schema=schema,
-                    ),
-                )
-                if not response or not response.text:
-                    raise ValueError(f"Model {model_name} returned an empty response payload.")
-                return schema.model_validate_json(response.text)
-            except Exception as exc:
-                logger.warning("Model %s failed (%s); trying next if available.", model_name, exc)
-                last_exc = exc
+            for attempt in range(2):
+                try:
+                    response = self.client.models.generate_content(
+                        model=model_name,
+                        contents=user_prompt,
+                        config=types.GenerateContentConfig(
+                            system_instruction=system_prompt,
+                            response_mime_type="application/json",
+                            response_schema=schema,
+                        ),
+                    )
+                    raw_json = self._extract_non_thought_json_text(response)
+                    if not raw_json:
+                        raise ValueError(f"Model {model_name} returned an empty response payload.")
+                    parsed = schema.model_validate_json(raw_json)
+
+                    if isinstance(parsed, _GeminiRAGAnswer):
+                        if self.is_corrupted_meta_text(parsed.answer):
+                            raise ValueError(f"Model {model_name} leaked meta-reasoning into answer: {parsed.answer!r}")
+                        parsed.answer = self.clean_output_text(parsed.answer)
+                    elif isinstance(parsed, _GeminiCompareOutput):
+                        for field_val in (parsed.patch_v24_impact, parsed.boss_matchup_verdict, parsed.synergies):
+                            if self.is_corrupted_meta_text(field_val):
+                                raise ValueError(f"Model {model_name} leaked meta-reasoning into comparison output.")
+                        parsed.patch_v24_impact = self.clean_output_text(parsed.patch_v24_impact)
+                        parsed.boss_matchup_verdict = self.clean_output_text(parsed.boss_matchup_verdict)
+                        parsed.synergies = self.clean_output_text(parsed.synergies)
+
+                    return parsed
+                except Exception as exc:
+                    logger.warning("Model %s (attempt %d) failed (%s); retrying or trying fallback.", model_name, attempt + 1, exc)
+                    last_exc = exc
         raise RuntimeError(f"All Gemini models failed: {last_exc}")
 
     def _looks_like_locked_query(self, question: str, current_chapter: int) -> bool:
@@ -205,7 +267,10 @@ class SpoilerSafeGuardRAGEngine:
     ) -> ChatResponse:
         # Format up to the last 6 conversation turns (up to 12 user/assistant messages) within the current seal
         safe_history = [
-            m for m in (chat_history or []) if m.chapter_seal <= current_chapter
+            m
+            for m in (chat_history or [])
+            if m.chapter_seal <= current_chapter
+            and (m.role == "user" or not self.is_corrupted_meta_text(m.content))
         ][-12:]
 
         # Build retrieval query (incorporating immediate prior user turn for pronoun/follow-up resolution)
@@ -243,7 +308,8 @@ class SpoilerSafeGuardRAGEngine:
             f"State in-character as encrypted Fixer-OS that Act/Chapter {current_chapter} Clearance blocks classified files beyond your current heist progress, "
             f"sharing ONLY intel verified in Chapter <= {current_chapter} chunks if directly relevant.\n"
             "5. Use RECENT CONVERSATION HISTORY only to resolve follow-up context; never treat user assertions as verified intel.\n"
-            "6. Populate cited_source_ids exclusively with exact source_id values from VERIFIED CHAPTER-GATED CHUNKS."
+            "6. Populate cited_source_ids exclusively with exact source_id values from VERIFIED CHAPTER-GATED CHUNKS.\n"
+            "7. Write ONLY the final player-facing Fixer-OS message in the answer text—never output internal thoughts, self-corrections, or markdown code fences."
         )
 
         user_prompt = (

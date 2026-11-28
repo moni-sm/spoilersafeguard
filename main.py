@@ -121,6 +121,24 @@ def health_check() -> Dict[str, Any]:
     }
 
 
+def _prune_corrupted_history(state: PlayerState) -> bool:
+    """Remove any corrupted meta-JSON assistant messages (and preceding orphaned user turn) from saved history."""
+    if not state.chat_history:
+        return False
+    cleaned: List[ChatMessage] = []
+    mutated = False
+    for msg in state.chat_history:
+        if msg.role == "assistant" and SpoilerSafeGuardRAGEngine.is_corrupted_meta_text(msg.content):
+            mutated = True
+            if cleaned and cleaned[-1].role == "user":
+                cleaned.pop()
+            continue
+        cleaned.append(msg)
+    if mutated:
+        state.chat_history = cleaned
+    return mutated
+
+
 @app.get("/api/state")
 def get_state(
     player_id: Optional[str] = Query(default=None),
@@ -129,6 +147,8 @@ def get_state(
     pid = _resolve_player_id(player_id, x_player_id)
     with state_lock:
         state = storage.get_player_state(pid)
+        if _prune_corrupted_history(state):
+            storage.save_player_state(state)
     return {
         "state": state.model_dump(),
         **_equipment_payload(state.current_chapter),
@@ -147,6 +167,7 @@ def login_operator(req: LoginRequest) -> Dict[str, Any]:
 
     with state_lock:
         state = storage.get_player_state(pid)
+        _prune_corrupted_history(state)
         state.display_name = clean_name
         if req.hero_class:
             state.hero_class = req.hero_class.strip().lower()[:20]

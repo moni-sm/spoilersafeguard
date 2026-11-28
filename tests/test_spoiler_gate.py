@@ -336,3 +336,35 @@ def test_cloudrun_dockerfile_and_kaggle_submission_hygiene():
     assert 300 <= word_count < 1500
 
 
+def test_meta_json_chatter_rejected_and_falls_back_cleanly():
+    kb = StorageManager().load_lore_kb()
+    engine = SpoilerSafeGuardRAGEngine(kb)
+
+    mock_models = MagicMock()
+    mock_models.embed_content.return_value = SimpleNamespace(embeddings=[])
+
+    bad_payload = _GeminiRAGAnswer(
+        answer="Wait no - must not include extra text outside JSON! Let's fix that right now!```",
+        spoiler_blocked=False,
+        cited_source_ids=["ch1-patch-v24"],
+    ).model_dump_json()
+    good_payload = _GeminiRAGAnswer(
+        answer="Thermal Breacher SMG burn damage increased by +15% in Patch v2.4 [Street Tuning Patch v2.4 (Act 1) | Ch. 1].",
+        spoiler_blocked=False,
+        cited_source_ids=["ch1-patch-v24"],
+    ).model_dump_json()
+
+    mock_models.generate_content.side_effect = [
+        SimpleNamespace(text=bad_payload),
+        SimpleNamespace(text=good_payload),
+    ]
+    engine.client = SimpleNamespace(models=mock_models)
+
+    res = engine.answer_question("What changed in Patch v2.4?", current_chapter=1)
+    assert "outside json" not in res.answer.lower()
+    assert "```" not in res.answer
+    assert "+15%" in res.answer
+    assert mock_models.generate_content.call_count == 2
+
+
+

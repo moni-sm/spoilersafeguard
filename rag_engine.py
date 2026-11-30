@@ -22,9 +22,9 @@ load_dotenv()
 
 logger = logging.getLogger("spoilersafeguard.rag")
 
-DEFAULT_GEMINI_CHAT_MODEL = "gemini-4-hydrogen"
-SUPPORTED_GEMINI_4_MODELS = ("gemini-4-hydrogen", "gemini-4-neon")
-FALLBACK_CHAT_MODELS = ["gemini-2.5-flash"]
+DEFAULT_GEMINI_CHAT_MODEL = "gemini-2.5-flash"
+SUPPORTED_GEMINI_MODELS = ("gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash", "gemini-1.5-flash")
+FALLBACK_CHAT_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
 DEFAULT_GEMINI_EMBEDDING_MODEL = "gemini-embedding-001"
 
 META_CHATTER_PATTERN = re.compile(
